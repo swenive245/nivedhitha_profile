@@ -2,7 +2,6 @@ import { brandConfig } from '../config/brand';
 import { CTASection } from '../components/CTASection';
 import { PageMeta } from '../components/PageMeta';
 import { TestimonialSection } from '../components/TestimonialSection';
-import { AISolutionsSection } from '../sections/AISolutionsSection';
 import { AboutIntroSection } from '../sections/AboutIntroSection';
 import { HeroSection } from '../sections/HeroSection';
 import { PortfolioPreviewSection } from '../sections/PortfolioPreviewSection';
@@ -21,7 +20,6 @@ export function HomePage() {
       <HeroSection />
       <AboutIntroSection />
       <ServicesOverviewSection compact />
-      <AISolutionsSection />
       <PortfolioPreviewSection />
       <WhyChooseMeSection />
       <ProcessTimelineSection />

@@ -240,7 +240,7 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
 
   return (
     <div className="surface-card rounded-3xl p-6 sm:p-8">
-      {!providerReady && (
+      {!providerReady ? (
         <div
           role="status"
           className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-400/35 bg-amber-400/10 p-4 text-xs leading-relaxed text-amber-100"
@@ -259,7 +259,19 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
             </p>
           </div>
         </div>
-      )}
+      ) : brandConfig.form.provider === 'mailto' ? (
+        <div
+          role="status"
+          className="mb-6 flex items-start gap-3 rounded-2xl border border-[#54A5FF]/25 bg-[#071426]/80 p-4 text-xs leading-relaxed text-[#A9B8CC]"
+        >
+          <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#54A5FF]" aria-hidden="true" />
+          <p>
+            Submitting this form validates your details and opens your email client with a
+            pre-filled enquiry addressed to{' '}
+            <strong className="text-white">{brandConfig.contact.email}</strong>.
+          </p>
+        </div>
+      ) : null}
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         <div className="grid gap-5 sm:grid-cols-2">

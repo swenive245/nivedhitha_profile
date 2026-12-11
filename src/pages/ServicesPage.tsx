@@ -2,7 +2,6 @@ import { brandConfig } from '../config/brand';
 import { CTASection } from '../components/CTASection';
 import { PageMeta } from '../components/PageMeta';
 import { SectionHeading } from '../components/SectionHeading';
-import { AISolutionsSection } from '../sections/AISolutionsSection';
 import { EngagementModelsSection } from '../sections/EngagementModelsSection';
 import { FAQSection } from '../sections/FAQSection';
 import { ServiceShowcaseSection } from '../sections/ServiceShowcaseSection';
@@ -29,7 +28,6 @@ export function ServicesPage() {
       </section>
 
       <ServicesOverviewSection compact={false} includeAddOn />
-      <AISolutionsSection />
       <ServiceShowcaseSection />
       <EngagementModelsSection />
       <FAQSection />

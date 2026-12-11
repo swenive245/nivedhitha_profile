@@ -119,57 +119,6 @@ export const coreServices: ServiceItem[] = [
   },
 ];
 
-export interface AISolutionSpotlight {
-  id: string;
-  name: string;
-  status: 'Active Service' | 'Solution Concept' | 'Custom Build';
-  category: string;
-  description: string;
-  capabilities: string[];
-}
-
-export const aiSolutionsList: AISolutionSpotlight[] = [
-  {
-    id: 'agent-sdr',
-    name: 'AgentSDR',
-    status: 'Solution Concept',
-    category: 'AI Lead Generation & Sales Automation',
-    description:
-      'An agentic sales-development workflow concept structured to assist with lead research, qualification sequencing and personalised outreach preparation.',
-    capabilities: [
-      'Structured prospect qualification logic',
-      'Multi-step outreach drafting workflows',
-      'Human-in-the-loop review before dispatch',
-    ],
-  },
-  {
-    id: 'open-outreach',
-    name: 'OpenOutreach',
-    status: 'Solution Concept',
-    category: 'Automated Outreach Architecture',
-    description:
-      'A modular outbound automation framework designed to connect CRM records, campaign triggers and scheduled follow-ups cleanly.',
-    capabilities: [
-      'Configurable multi-channel workflow triggers',
-      'Clean CRM & spreadsheet integration hooks',
-      'Transparent activity logging and reporting',
-    ],
-  },
-  {
-    id: 'custom-ai-assistants',
-    name: 'Custom AI Assistants & Workflow Automation',
-    status: 'Custom Build',
-    category: 'Business Process Automation',
-    description:
-      'Tailored internal AI assistants, document/transaction extraction pipelines and cross-tool automations built around real operational bottlenecks.',
-    capabilities: [
-      'Document, SMS & receipt extraction pipelines',
-      'Automated spreadsheet, SQLite & webhook sync',
-      'AI consulting & safe deployment guardrails',
-    ],
-  },
-];
-
 /** Optional creative studio add-on supporting campaigns and video content */
 export const specializedAddOnServices: ServiceItem[] = [
   {

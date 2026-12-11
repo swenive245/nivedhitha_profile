@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Globe2, Mail, MapPin, MessageCircle } from 'lucide-react';
-import { brandConfig, getWhatsAppHref, resolveSiteOrigin } from '../config/brand';
+import { ArrowUpRight, Globe2, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { brandConfig, getTelHref, getWhatsAppHref, resolveSiteOrigin } from '../config/brand';
 import { legalNavItems, primaryNavItems } from '../data/navigation';
 import { coreServices } from '../data/services';
 import { Logo } from './Logo';
@@ -14,7 +14,9 @@ export function Footer() {
       : `${brandConfig.copyrightStartYear}`;
 
   const whatsappHref = getWhatsAppHref();
+  const telHref = getTelHref();
   const siteOrigin = resolveSiteOrigin();
+  const hasSocialLinks = Boolean(brandConfig.contact.linkedinUrl || brandConfig.contact.instagramUrl);
 
   return (
     <footer className="border-t border-[#54A5FF]/15 bg-[#050E1C] text-[#A9B8CC]">
@@ -100,6 +102,19 @@ export function Footer() {
               </li>
 
               <li className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#54A5FF]" aria-hidden="true" />
+                {telHref ? (
+                  <a href={telHref} className="text-white hover:text-[#54A5FF]">
+                    {brandConfig.contact.whatsappNumber}
+                  </a>
+                ) : (
+                  <span className="text-[#A9B8CC]">
+                    {brandConfig.contact.whatsappDisplayPlaceholder}
+                  </span>
+                )}
+              </li>
+
+              <li className="flex items-start gap-2.5">
                 <MessageCircle
                   className="mt-0.5 h-4 w-4 shrink-0 text-[#54A5FF]"
                   aria-hidden="true"
@@ -122,43 +137,35 @@ export function Footer() {
               </li>
             </ul>
 
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              {brandConfig.contact.linkedinUrl ? (
-                <a
-                  href={brandConfig.contact.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn profile"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#54A5FF]/25 bg-[#0B1D35] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:border-[#54A5FF]/60"
-                >
-                  <LinkedInIcon className="h-3.5 w-3.5 text-[#54A5FF]" aria-hidden="true" />
-                  <span>LinkedIn</span>
-                </a>
-              ) : (
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#54A5FF]/15 bg-[#0B1D35]/60 px-3 py-1.5 text-xs text-[#A9B8CC]/75">
-                  <LinkedInIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>LinkedIn (Pending)</span>
-                </span>
-              )}
+            {hasSocialLinks && (
+              <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                {brandConfig.contact.linkedinUrl && (
+                  <a
+                    href={brandConfig.contact.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn profile"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#54A5FF]/25 bg-[#0B1D35] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:border-[#54A5FF]/60"
+                  >
+                    <LinkedInIcon className="h-3.5 w-3.5 text-[#54A5FF]" aria-hidden="true" />
+                    <span>LinkedIn</span>
+                  </a>
+                )}
 
-              {brandConfig.contact.instagramUrl ? (
-                <a
-                  href={brandConfig.contact.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram profile"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#54A5FF]/25 bg-[#0B1D35] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:border-[#54A5FF]/60"
-                >
-                  <InstagramIcon className="h-3.5 w-3.5 text-[#54A5FF]" aria-hidden="true" />
-                  <span>Instagram</span>
-                </a>
-              ) : (
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#54A5FF]/15 bg-[#0B1D35]/60 px-3 py-1.5 text-xs text-[#A9B8CC]/75">
-                  <InstagramIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Instagram (Pending)</span>
-                </span>
-              )}
-            </div>
+                {brandConfig.contact.instagramUrl && (
+                  <a
+                    href={brandConfig.contact.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram profile"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#54A5FF]/25 bg-[#0B1D35] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:border-[#54A5FF]/60"
+                  >
+                    <InstagramIcon className="h-3.5 w-3.5 text-[#54A5FF]" aria-hidden="true" />
+                    <span>Instagram</span>
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </div>
 

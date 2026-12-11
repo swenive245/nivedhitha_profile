@@ -88,6 +88,9 @@ function envOr(key: string, fallback: string): string {
   return typeof val === 'string' && val.trim().length > 0 ? val.trim() : fallback;
 }
 
+const DEFAULT_CONTACT_EMAIL = 'vectariseanalytics@gmail.com';
+const DEFAULT_CONTACT_WHATSAPP = '+91 95971 77983';
+
 function resolveFormProvider(): FormProvider {
   const explicit = envOr('VITE_FORM_PROVIDER', '').toLowerCase();
   if (explicit === 'formspree' || explicit === 'emailjs' || explicit === 'mailto') {
@@ -100,6 +103,9 @@ function resolveFormProvider(): FormProvider {
     envOr('VITE_EMAILJS_PUBLIC_KEY', '')
   ) {
     return 'emailjs';
+  }
+  if (envOr('VITE_CONTACT_EMAIL', DEFAULT_CONTACT_EMAIL)) {
+    return 'mailto';
   }
   return 'unconfigured';
 }
@@ -133,11 +139,11 @@ export const brandConfig: BrandConfig = {
   primaryCtaLabel: "Let's Build Something",
   secondaryCtaLabel: 'Explore Our Solutions',
 
-  // ---- Editable Contact & Social Links (pending verification) ----
+  // ---- Editable Contact & Social Links ----
   contact: {
-    email: envOr('VITE_CONTACT_EMAIL', ''),
+    email: envOr('VITE_CONTACT_EMAIL', DEFAULT_CONTACT_EMAIL),
     emailPlaceholder: 'hello@vectariseanalytics.in (pending configuration)',
-    whatsappNumber: envOr('VITE_CONTACT_WHATSAPP', ''),
+    whatsappNumber: envOr('VITE_CONTACT_WHATSAPP', DEFAULT_CONTACT_WHATSAPP),
     whatsappDisplayPlaceholder: 'WhatsApp business number (pending configuration)',
     whatsappPrefillMessage:
       'Hello Vectarise Analytics, we would like to discuss a digital, AI or analytics project.',
@@ -183,8 +189,17 @@ export function resolveSiteOrigin(): string {
 export function getWhatsAppHref(): string | null {
   const digits = brandConfig.contact.whatsappNumber.replace(/[^\d]/g, '');
   if (!digits) return null;
+  const normalized = digits.length === 10 ? `91${digits}` : digits;
   const msg = encodeURIComponent(brandConfig.contact.whatsappPrefillMessage);
-  return `https://wa.me/${digits}?text=${msg}`;
+  return `https://wa.me/${normalized}?text=${msg}`;
+}
+
+/** Helper to build a tel: link when a phone/WhatsApp number is configured */
+export function getTelHref(): string | null {
+  const digits = brandConfig.contact.whatsappNumber.replace(/[^\d]/g, '');
+  if (!digits) return null;
+  const normalized = digits.length === 10 ? `91${digits}` : digits;
+  return `tel:+${normalized}`;
 }
 
 /** Helper to check if form provider has valid credentials */

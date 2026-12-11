@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { brandConfig, resolveSiteOrigin } from '../config/brand';
+import { brandConfig, getTelHref, resolveSiteOrigin } from '../config/brand';
 
 interface PageMetaProps {
   title: string;
@@ -80,6 +80,8 @@ export function PageMeta({
     const sameAs = [brandConfig.contact.linkedinUrl, brandConfig.contact.instagramUrl].filter(
       Boolean
     );
+    const telHref = getTelHref();
+    const telephone = telHref ? telHref.replace(/^tel:/, '') : undefined;
 
     const schemaData = {
       '@context': 'https://schema.org',
@@ -98,6 +100,8 @@ export function PageMeta({
             '@type': 'PostalAddress',
             addressCountry: 'IN',
           },
+          ...(brandConfig.contact.email ? { email: brandConfig.contact.email } : {}),
+          ...(telephone ? { telephone } : {}),
           ...(origin ? { url: origin } : {}),
           ...(sameAs.length > 0 ? { sameAs } : {}),
         },
@@ -112,6 +116,8 @@ export function PageMeta({
             'Data and Analytics',
             'Web and Software Development',
           ],
+          ...(brandConfig.contact.email ? { email: brandConfig.contact.email } : {}),
+          ...(telephone ? { telephone } : {}),
           ...(origin ? { url: origin } : {}),
         },
       ],
