@@ -82,7 +82,8 @@ npm run preview
 
 ## Contact Form & Analytics Readiness
 
-- **Form Provider:** Configure Formspree (`VITE_FORM_PROVIDER=formspree` + `VITE_FORMSPREE_ENDPOINT`), EmailJS, or `VITE_FORM_PROVIDER=mailto` with a verified `VITE_CONTACT_EMAIL`. Until configured, the form shows a transparent setup-pending notice rather than faking delivery.
+- **Google Apps Script (Recommended, Free):** Deploy `scripts/google-apps-script-contact.gs` under `vectariseanalytics@gmail.com` as a Web App (`Execute as: Me`, `Who has access: Anyone`) and set `VITE_FORM_PROVIDER=apps_script` + `VITE_APPS_SCRIPT_URL=<your /exec URL>` in `.env` or GitHub Actions Variables. Optionally paste a Google Sheet ID into `SPREADSHEET_ID` inside the script to log leads automatically.
+- **Alternative Providers:** Supports Formspree (`VITE_FORM_PROVIDER=formspree`), EmailJS (`VITE_FORM_PROVIDER=emailjs`), or transparent `mailto` fallback when `VITE_CONTACT_EMAIL` is configured.
 - **Analytics:** `VITE_GA4_MEASUREMENT_ID`, `VITE_GSC_VERIFICATION`, and `VITE_META_PIXEL_ID` remain inactive until set and consented to via the cookie banner.
 
 ---

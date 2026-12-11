@@ -10,7 +10,12 @@
  * ============================================================================
  */
 
-export type FormProvider = 'formspree' | 'emailjs' | 'mailto' | 'unconfigured';
+export type FormProvider =
+  | 'apps_script'
+  | 'formspree'
+  | 'emailjs'
+  | 'mailto'
+  | 'unconfigured';
 
 export interface FounderProfile {
   name: string;
@@ -72,6 +77,7 @@ export interface BrandConfig {
   /** Contact form provider integration */
   form: {
     provider: FormProvider;
+    appsScriptWebAppUrl: string;
     formspreeEndpoint: string;
     emailjsServiceId: string;
     emailjsTemplateId: string;
@@ -90,12 +96,20 @@ function envOr(key: string, fallback: string): string {
 
 const DEFAULT_CONTACT_EMAIL = 'vectariseanalytics@gmail.com';
 const DEFAULT_CONTACT_WHATSAPP = '+91 95971 77983';
+const DEFAULT_APPS_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbwhg3g_XWIaltb9nfq5C4eAcGjTIr2zY944Y8_Yn00SFEOmXiCuNKsKkf18ZLQR5ewinA/exec';
 
 function resolveFormProvider(): FormProvider {
   const explicit = envOr('VITE_FORM_PROVIDER', '').toLowerCase();
-  if (explicit === 'formspree' || explicit === 'emailjs' || explicit === 'mailto') {
+  if (
+    explicit === 'apps_script' ||
+    explicit === 'formspree' ||
+    explicit === 'emailjs' ||
+    explicit === 'mailto'
+  ) {
     return explicit;
   }
+  if (envOr('VITE_APPS_SCRIPT_URL', DEFAULT_APPS_SCRIPT_URL)) return 'apps_script';
   if (envOr('VITE_FORMSPREE_ENDPOINT', '')) return 'formspree';
   if (
     envOr('VITE_EMAILJS_SERVICE_ID', '') &&
@@ -161,6 +175,7 @@ export const brandConfig: BrandConfig = {
   // ---- Contact Form Integration ----
   form: {
     provider: resolveFormProvider(),
+    appsScriptWebAppUrl: envOr('VITE_APPS_SCRIPT_URL', DEFAULT_APPS_SCRIPT_URL),
     formspreeEndpoint: envOr('VITE_FORMSPREE_ENDPOINT', ''),
     emailjsServiceId: envOr('VITE_EMAILJS_SERVICE_ID', ''),
     emailjsTemplateId: envOr('VITE_EMAILJS_TEMPLATE_ID', ''),
@@ -204,9 +219,16 @@ export function getTelHref(): string | null {
 
 /** Helper to check if form provider has valid credentials */
 export function isFormProviderReady(): boolean {
-  const { provider, formspreeEndpoint, emailjsServiceId, emailjsTemplateId, emailjsPublicKey } =
-    brandConfig.form;
+  const {
+    provider,
+    appsScriptWebAppUrl,
+    formspreeEndpoint,
+    emailjsServiceId,
+    emailjsTemplateId,
+    emailjsPublicKey,
+  } = brandConfig.form;
 
+  if (provider === 'apps_script') return Boolean(appsScriptWebAppUrl);
   if (provider === 'formspree') return Boolean(formspreeEndpoint);
   if (provider === 'emailjs') {
     return Boolean(emailjsServiceId && emailjsTemplateId && emailjsPublicKey);

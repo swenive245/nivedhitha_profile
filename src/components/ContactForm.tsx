@@ -77,8 +77,21 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
     budget: '',
     details: '',
   });
+  const [honeypot, setHoneypot] = useState('');
   const [errors, setErrors] = useState<Partial<Record<keyof FormValues, string>>>({});
   const [submitState, setSubmitState] = useState<SubmitState>({ status: 'idle' });
+
+  function resetValues() {
+    setValues({
+      name: '',
+      email: '',
+      phone: '',
+      service: enquiryCategories[0],
+      website: '',
+      budget: '',
+      details: '',
+    });
+  }
 
   function validate(): boolean {
     const nextErrors: Partial<Record<keyof FormValues, string>> = {};
@@ -119,8 +132,14 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
       return;
     }
 
-    const { provider, formspreeEndpoint, emailjsServiceId, emailjsTemplateId, emailjsPublicKey } =
-      brandConfig.form;
+    const {
+      provider,
+      appsScriptWebAppUrl,
+      formspreeEndpoint,
+      emailjsServiceId,
+      emailjsTemplateId,
+      emailjsPublicKey,
+    } = brandConfig.form;
 
     if (provider === 'mailto') {
       const subject = encodeURIComponent(
@@ -153,6 +172,41 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
     setSubmitState({ status: 'submitting' });
 
     try {
+      if (provider === 'apps_script') {
+        const res = await fetch(appsScriptWebAppUrl, {
+          method: 'POST',
+          // text/plain avoids CORS preflight OPTIONS requests on Google Apps Script Web Apps
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          redirect: 'follow',
+          body: JSON.stringify({
+            name: values.name.trim(),
+            email: values.email.trim(),
+            phone: values.phone.trim(),
+            service: values.service,
+            website: values.website.trim() || 'Not provided',
+            budget: values.budget || 'Not specified',
+            message: values.details.trim(),
+            honeypot,
+          }),
+        });
+
+        if (!res.ok) {
+          throw new Error(`Apps Script request failed with status ${res.status}`);
+        }
+
+        const result = (await res.json()) as { ok?: boolean; error?: string };
+        if (result.ok === false) {
+          throw new Error(result.error || 'Submission rejected by endpoint.');
+        }
+
+        setSubmitState({
+          status: 'success',
+          message: `Thank you. Your enquiry has been sent directly to ${brandConfig.brandName}.`,
+        });
+        resetValues();
+        return;
+      }
+
       if (provider === 'formspree') {
         const res = await fetch(formspreeEndpoint, {
           method: 'POST',
@@ -179,15 +233,7 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
           status: 'success',
           message: `Thank you. Your enquiry has been received by ${brandConfig.brandName}'s configured form service.`,
         });
-        setValues({
-          name: '',
-          email: '',
-          phone: '',
-          service: enquiryCategories[0],
-          website: '',
-          budget: '',
-          details: '',
-        });
+        resetValues();
         return;
       }
 
@@ -219,15 +265,7 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
           status: 'success',
           message: 'Thank you. Your enquiry has been sent successfully via EmailJS.',
         });
-        setValues({
-          name: '',
-          email: '',
-          phone: '',
-          service: enquiryCategories[0],
-          website: '',
-          budget: '',
-          details: '',
-        });
+        resetValues();
       }
     } catch {
       setSubmitState({
@@ -274,6 +312,20 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
       ) : null}
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
+        {/* Hidden honeypot field to filter automated bot submissions */}
+        <div className="sr-only" aria-hidden="true">
+          <label htmlFor="contact-company-fax">Leave this field empty</label>
+          <input
+            id="contact-company-fax"
+            name="company_fax"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+          />
+        </div>
+
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label
