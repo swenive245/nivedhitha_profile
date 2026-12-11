@@ -11,9 +11,9 @@ export function PortfolioPreviewSection() {
     <section className="py-16 sm:py-20" aria-labelledby="portfolio-preview-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Portfolio & Demonstrations"
-          title="Concept & Demonstration Projects"
-          description="Transparent sample builds and campaign blueprints demonstrating how websites, SEO audits, paid ads and analytics are structured. All illustrative work is clearly labeled."
+          eyebrow="Featured Portfolio"
+          title="Live Client Work & Personal Software"
+          description="Selected real-world builds and locally hosted software projects alongside clearly labeled demonstration blueprints on the full portfolio page."
         />
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -27,7 +27,7 @@ export function PortfolioPreviewSection() {
             to="/portfolio"
             className="inline-flex items-center gap-2 rounded-xl border border-[#54A5FF]/35 bg-[#0B1D35] px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-[#54A5FF]/70 hover:bg-[#102642]"
           >
-            <span>Explore All Demonstration Projects</span>
+            <span>Explore Full Portfolio &amp; Blueprints</span>
             <ArrowRight className="h-4 w-4 text-[#54A5FF]" aria-hidden="true" />
           </Link>
         </div>
