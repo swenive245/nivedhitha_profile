@@ -17,10 +17,10 @@ export const serviceShowcaseItems: ShowcaseItem[] = [
   {
     id: 'meta-ads-showcase',
     badge: 'CAPABILITY 01 / 04',
-    title: 'META ADS SERVICES',
+    title: 'META ADS & PAID SOCIAL',
     subtitle: 'Facebook & Instagram Campaigns — Lead Generation, Traffic & Brand Visibility',
     accentHex: '#2878FF',
-    serviceId: 'meta-ads',
+    serviceId: 'digital-marketing',
     highlights: [
       'Ads Manager Setup',
       'Targeted Lead Gen',
@@ -37,17 +37,17 @@ export const serviceShowcaseItems: ShowcaseItem[] = [
       {
         label: 'Multi-Placement Ad Previews',
         detail:
-          'Creative formatting checked across Instagram Reels, Facebook Feeds, Stories and Threads so messaging remains legible on every screen.',
+          'Creative formatting verified across Instagram Reels, Facebook Feeds, Stories and Threads so messaging remains legible on every screen.',
       },
     ],
   },
   {
     id: 'google-ads-showcase',
     badge: 'CAPABILITY 02 / 04',
-    title: 'GOOGLE ADS SERVICES',
+    title: 'GOOGLE ADS & SEARCH INTENT',
     subtitle: 'High-Intent Search, Display, Shopping & Video Campaign Architecture',
     accentHex: '#10B981',
-    serviceId: 'google-ads',
+    serviceId: 'digital-marketing',
     highlights: [
       'Google Search Ads',
       'Performance Max Planning',
@@ -71,14 +71,14 @@ export const serviceShowcaseItems: ShowcaseItem[] = [
   {
     id: 'web-ecommerce-showcase',
     badge: 'CAPABILITY 03 / 04',
-    title: 'WEB DESIGN & E-COMMERCE',
-    subtitle: 'Custom Responsive Websites, Product Showcases & Conversion-Focused UI',
+    title: 'WEB, E-COMMERCE & SOFTWARE',
+    subtitle: 'Responsive Websites, Storefronts, Internal Tools & Custom Web Apps',
     accentHex: '#06B6D4',
-    serviceId: 'web-design-development',
+    serviceId: 'web-software-development',
     highlights: [
-      'Custom Homepages',
-      'E-Commerce Stores',
-      'WhatsApp Ordering Flows',
+      'Business Websites',
+      'E-Commerce Platforms',
+      'Custom Web Applications',
       'Mobile-First UI/UX',
     ],
     visualType: 'web-ecommerce',
@@ -89,17 +89,17 @@ export const serviceShowcaseItems: ShowcaseItem[] = [
           'Clear product value propositions, fast-loading responsive layouts and frictionless enquiry or WhatsApp ordering paths.',
       },
       {
-        label: 'Product & Service Landing Pages',
+        label: 'Custom Web Applications & Tools',
         detail:
-          'Dedicated landing pages structured for paid traffic and organic search with clean technical SEO foundations.',
+          'Modular React, TypeScript and SQL-backed web applications designed for internal workflows and SaaS concepts.',
       },
     ],
   },
   {
     id: 'voice-over-showcase',
     badge: 'CAPABILITY 04 / 04',
-    title: 'VOICE OVER SERVICES',
-    subtitle: 'Broadcast-Ready Audio Recording in Tamil & English',
+    title: 'CREATIVE STUDIO & VOICE PRODUCTION',
+    subtitle: 'Broadcast-Ready Audio Recording in Tamil & English for Ads & Explainers',
     accentHex: '#8B5CF6',
     serviceId: 'voice-over-services',
     highlights: [

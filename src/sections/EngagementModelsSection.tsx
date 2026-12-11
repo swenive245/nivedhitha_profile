@@ -12,8 +12,8 @@ export function EngagementModelsSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Engagement Models"
-          title="Flexible Ways to Work Together"
-          description="Choose a focused one-time deliverable or ongoing monthly support tailored to your goals."
+          title="Flexible Ways to Partner With Us"
+          description="Choose a focused one-time build or ongoing monthly partnership tailored to your roadmap."
         />
 
         <div className="mt-12 grid gap-6 lg:grid-cols-2">

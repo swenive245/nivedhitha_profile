@@ -111,7 +111,7 @@ Sitemap: ${cleanSiteUrl}/sitemap.xml
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   const basePath = resolveBasePath(env);
-  const siteUrl = env.VITE_SITE_URL?.trim() || '';
+  const siteUrl = env.VITE_SITE_URL?.trim() || 'https://vectariseanalytics.in';
 
   return {
     base: basePath,

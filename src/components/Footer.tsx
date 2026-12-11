@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Mail, MapPin, MessageCircle } from 'lucide-react';
-import { InstagramIcon, LinkedInIcon } from './SocialIcons';
-import { brandConfig, getWhatsAppHref } from '../config/brand';
+import { ArrowUpRight, Globe2, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { brandConfig, getWhatsAppHref, resolveSiteOrigin } from '../config/brand';
 import { legalNavItems, primaryNavItems } from '../data/navigation';
 import { coreServices } from '../data/services';
 import { Logo } from './Logo';
+import { InstagramIcon, LinkedInIcon } from './SocialIcons';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -14,6 +14,7 @@ export function Footer() {
       : `${brandConfig.copyrightStartYear}`;
 
   const whatsappHref = getWhatsAppHref();
+  const siteOrigin = resolveSiteOrigin();
 
   return (
     <footer className="border-t border-[#54A5FF]/15 bg-[#050E1C] text-[#A9B8CC]">
@@ -23,13 +24,24 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Logo />
             <p className="mt-4 text-sm font-semibold text-white">{brandConfig.brandName}</p>
-            <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#A9B8CC]">
+            <p className="mt-1 text-xs font-medium text-[#54A5FF]">
+              {brandConfig.businessCategory}
+            </p>
+            <p className="mt-2.5 max-w-sm text-sm leading-relaxed text-[#A9B8CC]">
               {brandConfig.supportingStatement}
             </p>
-            <p className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-[#54A5FF]">
-              <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>{brandConfig.location}</span>
-            </p>
+            <div className="mt-4 space-y-1.5 text-xs">
+              <p className="inline-flex items-center gap-2 font-medium text-[#54A5FF]">
+                <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{brandConfig.location}</span>
+              </p>
+              {siteOrigin && (
+                <p className="flex items-center gap-2 text-[#A9B8CC]">
+                  <Globe2 className="h-3.5 w-3.5 shrink-0 text-[#54A5FF]" aria-hidden="true" />
+                  <span>{siteOrigin.replace(/^https?:\/\//, '')}</span>
+                </p>
+              )}
+            </div>
           </div>
 
           {/* Navigation Links */}
@@ -40,10 +52,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {primaryNavItems.map((item) => (
                 <li key={item.to}>
-                  <Link
-                    to={item.to}
-                    className="transition-colors hover:text-white"
-                  >
+                  <Link to={item.to} className="transition-colors hover:text-white">
                     {item.label}
                   </Link>
                 </li>
@@ -51,10 +60,10 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Service Links */}
+          {/* Service Pillars */}
           <div className="lg:col-span-3">
             <h2 className="font-display text-sm font-bold uppercase tracking-wider text-white">
-              Services
+              Solutions
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {coreServices.map((service) => (
@@ -73,7 +82,7 @@ export function Footer() {
           {/* Contact & Social */}
           <div className="lg:col-span-3">
             <h2 className="font-display text-sm font-bold uppercase tracking-wider text-white">
-              Get in Touch
+              Connect
             </h2>
             <ul className="mt-4 space-y-3 text-sm">
               <li className="flex items-start gap-2.5">
@@ -159,11 +168,7 @@ export function Footer() {
           </p>
           <div className="flex flex-wrap items-center gap-5">
             {legalNavItems.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                className="transition-colors hover:text-white"
-              >
+              <Link key={item.to} to={item.to} className="transition-colors hover:text-white">
                 {item.label}
               </Link>
             ))}

@@ -11,9 +11,9 @@ export function PortfolioPreviewSection() {
     <section className="py-16 sm:py-20" aria-labelledby="portfolio-preview-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Featured Portfolio"
-          title="Live Client Work & Personal Software"
-          description="Selected real-world builds and locally hosted software projects alongside clearly labeled demonstration blueprints on the full portfolio page."
+          eyebrow="Featured Projects"
+          title="Live Client Work & Software Projects"
+          description="Explore deployed client platforms and locally developed AI/financial software alongside clearly labeled demonstration blueprints in our full portfolio."
         />
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

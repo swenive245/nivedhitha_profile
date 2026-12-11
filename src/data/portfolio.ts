@@ -9,6 +9,9 @@ export type PortfolioCategory =
   | 'E-Commerce'
   | 'Web Application'
   | 'Personal Software'
+  | 'AI Automation'
+  | 'Financial Analytics'
+  | 'Financial Management'
   | 'SEO Audit'
   | 'Google Ads'
   | 'Meta Ads'
@@ -37,7 +40,7 @@ export interface PortfolioProject {
   deliverables: string[];
   /** Visual accent theme key for crisp preview card */
   previewTheme: PortfolioPreviewTheme;
-  /** Verified public external project URL (do not expose restricted admin URLs) */
+  /** Verified public external project URL (restricted admin URLs are never exposed) */
   externalUrl?: string;
   /** Custom label for the external project CTA */
   externalLabel?: string;
@@ -47,9 +50,8 @@ export interface PortfolioProject {
 }
 
 /**
- * Structured portfolio catalog.
- * Live client projects and personal software appear first, followed by
- * clearly labeled concept and demonstration frameworks.
+ * Structured portfolio catalog for Vectarise Analytics.
+ * Combines live client work, personal software projects, demonstrations and concepts.
  */
 export const portfolioProjects: PortfolioProject[] = [
   {
@@ -61,16 +63,16 @@ export const portfolioProjects: PortfolioProject[] = [
     externalUrl: 'https://honeybeelearning.co.in/',
     externalLabel: 'View Live Project',
     summary:
-      "A live personalised children's learning and e-commerce platform offering customised activity books, reusable write-and-wipe books, educational kits, personalised storybooks and birthday return-gift collections.",
+      'A learning-focused digital platform offering educational products and personalised learning resources for children.',
     objective:
-      'Deliver a responsive online storefront that simplifies personalised product discovery, supports direct WhatsApp-based customer communication and includes a restricted-access administrative interface.',
+      'Deliver a responsive online storefront supporting product discovery, personalised educational collections, customer enquiry journeys and a restricted-access administrative interface.',
     deliverables: [
       'Product catalogue and category navigation',
-      'Personalised product offerings & birthday return-gift collections',
-      'Product discovery and enquiry journeys',
+      'Personalised learning resources & product offerings',
+      'Product discovery and customer enquiry journeys',
       'WhatsApp-based customer communication',
       'Responsive storefront experience',
-      'Restricted-access administrative management interface included',
+      'Restricted administrative interface (access limited)',
     ],
     previewTheme: 'live-ecommerce',
     featured: true,
@@ -79,21 +81,21 @@ export const portfolioProjects: PortfolioProject[] = [
     id: 'bps-expense-tracker',
     title: 'BPS Expense Tracker',
     category: 'Personal Software',
-    categories: ['Personal Software', 'Automation', 'AI Integration'],
+    categories: ['Personal Software', 'AI Automation', 'Financial Analytics'],
     label: 'Personal Project',
-    availabilityStatus: 'Locally Hosted — Demo Available on Request',
+    availabilityStatus: 'Locally Hosted — Public Demonstration Not Currently Available',
     summary:
-      'A locally developed personal expense management platform integrating automated transaction ingestion, AI-assisted transaction extraction, SQLite storage, Google Sheets synchronisation and Telegram notifications.',
+      'A personal expense management application combining transaction ingestion, AI-assisted transaction extraction, local database storage, Google Sheets integration, Telegram notifications and expense reporting.',
     objective:
-      'Streamline daily expense capture, categorisation and monthly budget tracking on local infrastructure with automated mobile-to-sheet workflows.',
+      'Automate day-to-day expense capture, categorisation and financial reporting on local infrastructure with integrated messaging and spreadsheet workflows.',
     deliverables: [
       'Expense tracking and transaction management',
       'Automated SMS-based transaction ingestion',
       'AI-assisted transaction extraction',
       'Local SQLite database storage',
       'Google Sheets integration & synchronisation',
-      'Telegram notifications & approval workflows',
-      'Financial summaries and reporting',
+      'Telegram notifications',
+      'Financial summaries and expense reporting',
     ],
     previewTheme: 'local-automation',
     featured: true,
@@ -102,17 +104,17 @@ export const portfolioProjects: PortfolioProject[] = [
     id: 'bps-income',
     title: 'BPS Income',
     category: 'Personal Software',
-    categories: ['Personal Software'],
+    categories: ['Personal Software', 'Financial Management'],
     label: 'Personal Project',
-    availabilityStatus: 'Locally Hosted — Demo Available on Request',
+    availabilityStatus: 'Locally Hosted — Public Demonstration Not Currently Available',
     summary:
-      'A locally developed personal income management application built with Next.js, TypeScript and SQLite to organise and track income information and financial summaries.',
+      'A locally developed personal income management software project built with Next.js, TypeScript and SQLite to organise income entries and view structured financial summaries.',
     objective:
-      'Maintain an organised, private local workspace for recording income entries, reviewing structured summaries and managing financial records.',
+      'Provide a private, locally hosted workspace for organising income records, viewing chart summaries and managing local financial data backups.',
     deliverables: [
       'Income entry organisation and tracking',
-      'Local SQLite database persistence',
-      'Structured financial summary views and charts',
+      'Local SQLite database storage',
+      'Financial summary charts and structured views',
       'Local data import and backup support',
     ],
     previewTheme: 'local-income',

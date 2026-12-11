@@ -17,8 +17,8 @@ export function IndustriesSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Industries Served"
-          title="Supporting Growing Businesses Across Sectors"
-          description="Tailored digital strategies for local businesses, consumer brands and international teams."
+          title="Supporting Growing Organisations Across Sectors"
+          description="Tailored AI, analytics, marketing and web solutions for Indian and international businesses."
         />
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

@@ -9,9 +9,9 @@ export function ProcessTimelineSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="My Working Process"
-          title="A Structured 5-Step Approach to Digital Growth"
-          description="Every engagement follows a clear, repeatable workflow so you always know what is happening, why it matters and what comes next."
+          eyebrow="Our Approach"
+          title="How We Turn Challenges into Scalable Solutions"
+          description="Every Vectarise Analytics engagement follows a transparent five-stage workflow—connecting discovery, strategy, engineering, analytics and continuous optimisation."
         />
 
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-5">
@@ -25,7 +25,7 @@ export function ProcessTimelineSection() {
                   <span className="font-display text-2xl font-extrabold text-[#54A5FF]">
                     {step.number}
                   </span>
-                  <span className="h-2 w-2 rounded-full bg-[#2878FF]" aria-hidden="true" />
+                  <span className="h-2 w-2 rounded-full bg-[#22D3EE]" aria-hidden="true" />
                 </div>
                 <h3 className="mt-3 font-display text-lg font-bold text-white">{step.title}</h3>
                 <p className="mt-1 text-xs font-semibold text-[#54A5FF]">{step.tagline}</p>

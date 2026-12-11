@@ -11,7 +11,7 @@ export function HeroSection() {
     <section className="relative overflow-hidden border-b border-[#54A5FF]/12 bg-[#071426] pb-16 pt-12 sm:pb-24 sm:pt-16 lg:pt-20">
       <div className="pointer-events-none absolute inset-0 bg-agency-grid opacity-55" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute -top-28 left-1/2 h-80 w-[44rem] -translate-x-1/2 rounded-full bg-[#2878FF]/12 blur-3xl"
+        className="pointer-events-none absolute -top-28 left-1/2 h-80 w-[44rem] -translate-x-1/2 rounded-full bg-[#2878FF]/14 blur-3xl"
         aria-hidden="true"
       />
 
@@ -29,26 +29,30 @@ export function HeroSection() {
             </span>
 
             <h1 className="mt-5 font-display text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl">
-              {brandConfig.tagline}
+              {brandConfig.heroHeadline}
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#A9B8CC] sm:text-lg">
+            <p className="mt-4 text-sm font-semibold tracking-wide text-[#22D3EE]">
+              {brandConfig.tagline}
+            </p>
+
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#A9B8CC] sm:text-lg">
               {brandConfig.heroSupportingCopy}
             </p>
 
             <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
               <Link
-                to="/services"
+                to="/contact"
                 className="btn-primary-gradient inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-white"
               >
-                <span>Explore My Services</span>
+                <span>{brandConfig.primaryCtaLabel}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                to="/contact"
+                to="/services"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#54A5FF]/35 bg-[#0B1D35] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-[#54A5FF]/70 hover:bg-[#102642]"
               >
-                <span>Let&apos;s Work Together</span>
+                <span>{brandConfig.secondaryCtaLabel}</span>
               </Link>
             </div>
 
@@ -58,8 +62,8 @@ export function HeroSection() {
                 <span>{brandConfig.location}</span>
               </span>
               <span className="inline-flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-[#54A5FF]" aria-hidden="true" />
-                <span>Direct 1-on-1 Specialist Collaboration</span>
+                <ShieldCheck className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
+                <span>AI • Analytics • Digital Marketing • Software</span>
               </span>
             </div>
           </motion.div>

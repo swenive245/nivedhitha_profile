@@ -1,30 +1,31 @@
 import { useSearchParams } from 'react-router-dom';
-import { ArrowUpRight, Mail, MapPin, MessageCircle } from 'lucide-react';
-import { InstagramIcon, LinkedInIcon } from '../components/SocialIcons';
-import { brandConfig, getWhatsAppHref } from '../config/brand';
+import { ArrowUpRight, Globe2, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { brandConfig, getWhatsAppHref, resolveSiteOrigin } from '../config/brand';
 import { ContactForm } from '../components/ContactForm';
 import { PageMeta } from '../components/PageMeta';
 import { SectionHeading } from '../components/SectionHeading';
+import { InstagramIcon, LinkedInIcon } from '../components/SocialIcons';
 
 export function ContactPage() {
   const [searchParams] = useSearchParams();
   const initialService = searchParams.get('service') || '';
   const whatsappHref = getWhatsAppHref();
+  const siteOrigin = resolveSiteOrigin();
 
   return (
     <>
       <PageMeta
-        title="Contact & Project Enquiry"
-        description={`Get in touch with ${brandConfig.ownerName} (${brandConfig.brandName}) to discuss SEO, Google Ads, Meta Ads, content marketing or website development.`}
+        title="Contact Us"
+        description={`Have a business challenge, digital growth opportunity or AI automation idea? Contact ${brandConfig.brandName}.`}
         path="/contact"
       />
 
       <section className="border-b border-[#54A5FF]/12 bg-[#071426] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Contact"
-            title="Let's Discuss Your Project"
-            description="Share a few details about your business and goals. I review enquiries personally and respond with practical next steps."
+            eyebrow="Company Enquiry"
+            title="Let's Build Your Next Big Idea."
+            description={`Have a business challenge, a digital growth opportunity or an AI automation idea? Let's discuss how ${brandConfig.brandName} can help.`}
             align="left"
           />
         </div>
@@ -39,16 +40,18 @@ export function ContactPage() {
 
             <aside className="space-y-5 lg:col-span-5">
               <div className="surface-card rounded-3xl p-6 sm:p-7">
-                <h2 className="font-display text-xl font-bold text-white">Direct Contact Channels</h2>
+                <h2 className="font-display text-xl font-bold text-white">
+                  Connect With {brandConfig.brandName}
+                </h2>
                 <p className="mt-2 text-sm text-[#A9B8CC]">
-                  Prefer reaching out directly? Use any configured channel below.
+                  Reach out through our enquiry form or any verified communication channel below.
                 </p>
 
                 <div className="mt-6 space-y-4">
                   <div className="rounded-2xl border border-[#54A5FF]/15 bg-[#071426] p-4">
                     <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[#54A5FF]">
                       <Mail className="h-4 w-4" aria-hidden="true" />
-                      <span>Email</span>
+                      <span>Business Email</span>
                     </div>
                     {brandConfig.contact.email ? (
                       <a
@@ -89,10 +92,20 @@ export function ContactPage() {
                   <div className="rounded-2xl border border-[#54A5FF]/15 bg-[#071426] p-4">
                     <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[#54A5FF]">
                       <MapPin className="h-4 w-4" aria-hidden="true" />
-                      <span>Availability</span>
+                      <span>Service Coverage</span>
                     </div>
                     <p className="mt-1.5 text-sm font-medium text-white">{brandConfig.location}</p>
                   </div>
+
+                  {siteOrigin && (
+                    <div className="rounded-2xl border border-[#54A5FF]/15 bg-[#071426] p-4">
+                      <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[#54A5FF]">
+                        <Globe2 className="h-4 w-4" aria-hidden="true" />
+                        <span>Official Website</span>
+                      </div>
+                      <p className="mt-1.5 text-sm font-medium text-white">{siteOrigin}</p>
+                    </div>
+                  )}
                 </div>
 
                 <div className="mt-6 border-t border-[#54A5FF]/15 pt-5">

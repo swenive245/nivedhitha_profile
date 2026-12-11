@@ -17,12 +17,12 @@ export function ServicesOverviewSection({
     <section className="py-16 sm:py-20" aria-labelledby="services-overview-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Core Services"
-          title="Practical Digital Marketing & Website Solutions"
-          description="Focused, structured services designed to strengthen your online presence, attract relevant visitors and convert enquiries."
+          eyebrow="Our Services"
+          title="Modular Solutions Across Marketing, AI, Analytics & Software"
+          description="We clearly distinguish established service offerings, custom engineering builds and emerging AI solution concepts—so you always know what is ready and what is tailored."
         />
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
           {coreServices.map((service) => (
             <ServiceCard key={service.id} service={service} compact={compact} />
           ))}
@@ -37,7 +37,7 @@ export function ServicesOverviewSection({
               >
                 <div className="max-w-3xl">
                   <span className="inline-flex rounded-full border border-violet-400/35 bg-violet-500/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-violet-200">
-                    {service.badge || 'Specialized Capability'}
+                    {service.badge || 'Creative Add-On'}
                   </span>
                   <h3 className="mt-3 font-display text-xl font-bold text-white">
                     {service.title}
@@ -55,10 +55,10 @@ export function ServicesOverviewSection({
                   </div>
                 </div>
                 <Link
-                  to={`/contact?service=${encodeURIComponent(service.title)}`}
+                  to={`/contact?service=${encodeURIComponent('Digital Marketing')}`}
                   className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-[#54A5FF]/35 bg-[#071426] px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-[#54A5FF]/70 hover:bg-[#102642]"
                 >
-                  <span>Enquire About Voice Over</span>
+                  <span>Enquire About Audio Production</span>
                   <ArrowRight className="h-4 w-4 text-[#54A5FF]" aria-hidden="true" />
                 </Link>
               </div>
@@ -72,7 +72,7 @@ export function ServicesOverviewSection({
               to="/services"
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#54A5FF] hover:text-white"
             >
-              <span>View full deliverables across all services</span>
+              <span>Explore full capabilities across all four divisions</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

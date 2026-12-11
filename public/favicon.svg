@@ -1,9 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="vecGrad" x1="12" y1="14" x2="52" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#54A5FF" />
+      <stop offset="55%" stop-color="#2878FF" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+  </defs>
   <rect width="64" height="64" rx="16" fill="#071426" />
   <rect x="2" y="2" width="60" height="60" rx="14" stroke="#2878FF" stroke-opacity="0.45" stroke-width="2" />
+  <!-- Geometric Vectarise V-vector & analytical trajectory -->
   <path
-    d="M19 45V19h5.4l15.2 17.8V19H45v26h-5.4L24.4 27.2V45H19Z"
-    fill="#FFFFFF"
+    d="M15 19L30.5 47H33.5L49 19H41.5L32 36.8L22.5 19H15Z"
+    fill="url(#vecGrad)"
   />
-  <circle cx="47" cy="17" r="4.5" fill="#2878FF" />
+  <path
+    d="M27 25L32 17L47 17"
+    stroke="#FFFFFF"
+    stroke-opacity="0.7"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="48" cy="17" r="3.5" fill="#22D3EE" />
 </svg>

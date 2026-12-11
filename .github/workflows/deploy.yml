@@ -36,6 +36,7 @@ jobs:
           VITE_BRAND_NAME: ${{ vars.VITE_BRAND_NAME }}
           VITE_BRAND_OWNER: ${{ vars.VITE_BRAND_OWNER }}
           VITE_BRAND_SHORT: ${{ vars.VITE_BRAND_SHORT }}
+          VITE_BRAND_SUBTITLE: ${{ vars.VITE_BRAND_SUBTITLE }}
           VITE_BRAND_DESIGNATION: ${{ vars.VITE_BRAND_DESIGNATION }}
           VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
           VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH }}

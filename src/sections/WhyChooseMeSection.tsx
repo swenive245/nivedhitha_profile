@@ -10,9 +10,9 @@ export function WhyChooseMeSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Why Work With Me"
-          title="Direct, Accountable Digital Marketing Support"
-          description="Working with an independent specialist means direct communication, tailored strategy and practical execution built around your business priorities."
+          eyebrow="Why Choose Vectarise"
+          title="Intelligent Solutions Backed by Practical Engineering"
+          description="Vectarise Analytics combines technical execution, analytics discipline and transparent communication to build sustainable value for Indian and international businesses."
         />
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -24,7 +24,7 @@ export function WhyChooseMeSection() {
               }`}
             >
               <div className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#54A5FF]/30 bg-[#071426] text-[#54A5FF]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#54A5FF]/30 bg-[#071426] text-[#22D3EE]">
                   <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>

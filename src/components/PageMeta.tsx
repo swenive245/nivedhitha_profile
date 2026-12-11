@@ -47,9 +47,11 @@ export function PageMeta({
 
     if (origin) {
       const base = import.meta.env.BASE_URL || '/';
-      const ogImage = `${window.location.origin}${base}og-cover.svg`;
+      const cleanBase = base.endsWith('/') ? base : `${base}/`;
+      const ogImage = `${origin}${cleanBase}og-cover.svg`;
       upsertMeta('meta[property="og:image"]', { property: 'og:image' }, ogImage);
       upsertMeta('meta[property="og:url"]', { property: 'og:url' }, canonicalUrl);
+      upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image' }, ogImage);
 
       let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
       if (!canonical) {
@@ -83,15 +85,20 @@ export function PageMeta({
       '@context': 'https://schema.org',
       '@graph': [
         {
-          '@type': 'Person',
-          name: brandConfig.ownerName,
-          jobTitle: brandConfig.designation,
+          '@type': 'Organization',
+          name: brandConfig.brandName,
+          alternateName: brandConfig.brandShortName,
           description: brandConfig.supportingStatement,
+          founder: brandConfig.founders.map((f) => ({
+            '@type': 'Person',
+            name: f.name,
+            jobTitle: f.role,
+          })),
           address: {
             '@type': 'PostalAddress',
             addressCountry: 'IN',
           },
-          ...(canonicalUrl ? { url: origin } : {}),
+          ...(origin ? { url: origin } : {}),
           ...(sameAs.length > 0 ? { sameAs } : {}),
         },
         {
@@ -100,14 +107,12 @@ export function PageMeta({
           description: brandConfig.supportingStatement,
           areaServed: 'Worldwide',
           serviceType: [
-            'Search Engine Optimization',
-            'Google Ads Management',
-            'Meta Ads Management',
-            'Content Marketing',
-            'Website Design and Development',
-            'Marketing Analytics',
+            'Digital Marketing',
+            'Artificial Intelligence and Automation',
+            'Data and Analytics',
+            'Web and Software Development',
           ],
-          ...(canonicalUrl ? { url: origin } : {}),
+          ...(origin ? { url: origin } : {}),
         },
       ],
     };

@@ -1,18 +1,16 @@
-# Nivedhitha Digital Growth — Personal Brand & Consultancy Website
+# Vectarise Analytics — Official Company Website
 
-A lightweight, responsive, static React + TypeScript + Tailwind CSS website designed for **Nivedhitha**, an Independent Digital Marketing Specialist based in India serving clients locally and internationally.
-
-Built for zero-backend static hosting on **GitHub Pages** with clean URLs, central brand configurability, technical SEO readiness, and future migration flexibility to any custom domain.
+Official static web platform for **Vectarise Analytics** (`https://vectariseanalytics.in`) — a Digital Technology, AI, Analytics, and Business Growth Solutions company serving Indian and international businesses.
 
 ---
 
 ## Tech Stack
 
 - **React 19** + **TypeScript**
-- **Vite** (production bundler with dynamic GitHub Pages `base` path detection & SPA `404.html` fallback)
+- **Vite 8** (production bundler with custom-domain root `/` build, `CNAME` bundling, `404.html` SPA fallback, and `sitemap.xml` / `robots.txt` generation)
 - **Tailwind CSS v4**
-- **React Router DOM**
-- **Lucide React** icons
+- **React Router DOM v7**
+- **Lucide React** icons + custom Vectarise geometric SVG brand mark
 - **Framer Motion** (subtle entrance animation respecting `prefers-reduced-motion`)
 
 ---
@@ -20,42 +18,47 @@ Built for zero-backend static hosting on **GitHub Pages** with clean URLs, centr
 ## Project Structure
 
 ```text
+public/
+├── CNAME                 # Custom domain declaration (vectariseanalytics.in)
+├── favicon.svg           # Vectarise geometric brand favicon
+├── og-cover.svg          # Vectarise Analytics social sharing card
+├── robots.txt
+└── sitemap.xml
 src/
 ├── config/
-│   └── brand.ts          # Single central file for brand name, owner, tagline, contact, SEO & analytics
-├── data/                 # Structured content modules (easy to edit without touching layout code)
+│   ├── brand.ts          # Central company identity, founders, domain, contact, analytics & form config
+│   └── consent.ts        # Cookie consent persistence helper
+├── data/                 # Modular content modules
 │   ├── blog.ts
 │   ├── engagement.ts
 │   ├── faqs.ts
 │   ├── industries.ts
 │   ├── navigation.ts
-│   ├── portfolio.ts
+│   ├── portfolio.ts      # Live Client Projects, Personal Projects, Concept & Demonstration Projects
 │   ├── process.ts
-│   ├── services.ts
+│   ├── services.ts       # Modular Digital Marketing, AI & Automation, Data & Analytics, Web & Software
 │   ├── showcase.ts
 │   ├── testimonials.ts
 │   └── whyChooseMe.ts
-├── components/           # Reusable UI building blocks (Header, Footer, Cards, Forms, SEO Meta, etc.)
-├── sections/             # Page sections reused across Home & inner pages
-├── pages/                # Route views (Home, About, Services, Portfolio, Process, Blog, Contact, Legal)
-├── styles/index.css      # Theme palette & utility styles
-├── App.tsx               # Routes & cookie-consent / analytics orchestration
-└── main.tsx
+├── components/           # Reusable UI components
+├── sections/             # Modular homepage & inner page sections
+├── pages/                # Route views (/, /about, /services, /portfolio, /process, /blog, /contact, legal)
+└── styles/index.css      # Deep navy + electric blue/cyan design tokens
 ```
 
 ---
 
-## Editing Brand Name & Site Configuration
+## Central Brand & Environment Configuration
 
-All branding is centralized in `src/config/brand.ts` (and optionally overridable via `.env` or GitHub repository variables):
+All company details live in `src/config/brand.ts` and can be overridden via `.env` (see `.env.example`) or GitHub Actions Repository Variables:
 
-1. Open `src/config/brand.ts` and update:
-   - `brandName` (e.g. `"Nivedhitha Digital Growth"`)
-   - `brandShortName` & `brandSubtitle`
-   - `ownerName`, `designation`, `tagline`, `supportingStatement`
-   - `portraitImageUrl` (replace placeholder with a real portrait image path or URL)
-   - `contact` (`email`, `whatsappNumber`, `linkedinUrl`, `instagramUrl`)
-2. Or copy `.env.example` to `.env` and set `VITE_BRAND_NAME`, `VITE_CONTACT_EMAIL`, etc.
+- `VITE_BRAND_NAME=Vectarise Analytics`
+- `VITE_BRAND_SHORT=VECTARISE`
+- `VITE_BRAND_SUBTITLE=ANALYTICS`
+- `VITE_BRAND_OWNER=Nivedhitha`
+- `VITE_BRAND_DESIGNATION=Founder | AI, Analytics & Digital Solutions`
+- `VITE_SITE_URL=https://vectariseanalytics.in`
+- `VITE_BASE_PATH=/`
 
 ---
 
@@ -66,7 +69,7 @@ npm install
 npm run dev
 ```
 
-Useful validation commands:
+Validation commands:
 
 ```bash
 npm run typecheck
@@ -77,50 +80,18 @@ npm run preview
 
 ---
 
-## Contact Form Setup (Static Hosting)
+## Contact Form & Analytics Readiness
 
-GitHub Pages does not run server-side form handlers. Choose one of three options in `.env` (or GitHub Repository Variables):
-
-1. **Formspree (Recommended):**
-   - Create a form at Formspree and set `VITE_FORM_PROVIDER=formspree` and `VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/<your-id>`.
-2. **EmailJS:**
-   - Set `VITE_FORM_PROVIDER=emailjs`, `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, and `VITE_EMAILJS_PUBLIC_KEY`.
-3. **Email Client Fallback:**
-   - Set `VITE_FORM_PROVIDER=mailto` alongside `VITE_CONTACT_EMAIL`.
-
-When credentials are not configured, the form displays a clear configuration notice and prevents false "message sent" confirmations.
+- **Form Provider:** Configure Formspree (`VITE_FORM_PROVIDER=formspree` + `VITE_FORMSPREE_ENDPOINT`), EmailJS, or `VITE_FORM_PROVIDER=mailto` with a verified `VITE_CONTACT_EMAIL`. Until configured, the form shows a transparent setup-pending notice rather than faking delivery.
+- **Analytics:** `VITE_GA4_MEASUREMENT_ID`, `VITE_GSC_VERIFICATION`, and `VITE_META_PIXEL_ID` remain inactive until set and consented to via the cookie banner.
 
 ---
 
-## Analytics & Search Console Setup
+## GitHub Pages + Custom Domain (`vectariseanalytics.in`)
 
-No tracking scripts load until IDs are set **and** the visitor accepts the cookie consent prompt:
-
-- `VITE_GA4_MEASUREMENT_ID` (e.g. `G-XXXXXXXXXX`)
-- `VITE_GSC_VERIFICATION` (Google Search Console verification token)
-- `VITE_META_PIXEL_ID` (optional Meta Pixel ID)
-
----
-
-## Adding Portfolio Projects, Testimonials, or Blog Posts
-
-- **Portfolio:** Append entries to `portfolioProjects` in `src/data/portfolio.ts`. Replace `"Concept Project"` / `"Demonstration Project"` labels once real case studies are ready.
-- **Testimonials:** Add verified entries to `testimonialsConfig.items` and set `enabled: true` in `src/data/testimonials.ts`.
-- **Blog Articles:** Append objects to `blogPosts` in `src/data/blog.ts`.
-
----
-
-## GitHub Pages Deployment
-
-The workflow in `.github/workflows/deploy.yml` automatically builds and deploys on pushes to `main`.
-
-1. In your GitHub repository, open **Settings → Pages**.
-2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. (Optional) Add any `VITE_*` configuration values under **Settings → Secrets and variables → Actions → Variables**.
-4. Push to `main` — Vite automatically resolves the repository `base` path from `GITHUB_REPOSITORY` (or uses `/` when `public/CNAME` or `VITE_BASE_PATH=/` is present for a custom domain).
-
-### Migrating to a Custom Domain
-
-1. Add `public/CNAME` containing your domain (e.g. `www.yourdomain.com`).
-2. Set `VITE_SITE_URL=https://www.yourdomain.com` (and optionally `VITE_BASE_PATH=/`).
-3. Configure DNS records pointing to GitHub Pages or your new static host (Cloudflare Pages, Netlify, Vercel).
+1. `public/CNAME` contains `vectariseanalytics.in`, and `vite.config.ts` resolves `base: '/'` automatically whenever `public/CNAME` is present.
+2. `.github/workflows/deploy.yml` builds and deploys `dist/` (including `CNAME`, `404.html`, `sitemap.xml`, `robots.txt`) on pushes to `main`.
+3. In GitHub **Settings → Pages**:
+   - **Source:** GitHub Actions
+   - **Custom domain:** `vectariseanalytics.in`
+   - Enable **Enforce HTTPS** once DNS propagation completes.

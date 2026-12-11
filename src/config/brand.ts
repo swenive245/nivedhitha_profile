@@ -1,9 +1,9 @@
 /**
  * ============================================================================
- * CENTRAL BRAND & SITE CONFIGURATION
+ * CENTRAL BRAND & SITE CONFIGURATION — VECTARISE ANALYTICS
  * ============================================================================
- * Edit this file to update the brand name, owner name, tagline, designation,
- * contact details, social URLs, analytics IDs, or form integration in one place.
+ * Edit this file to update the company name, founders, taglines, contact
+ * placeholders, social URLs, analytics IDs, or form integration in one place.
  *
  * Optional environment variable overrides (VITE_*) are supported via `.env`
  * or GitHub Actions repository variables/secrets.
@@ -12,34 +12,48 @@
 
 export type FormProvider = 'formspree' | 'emailjs' | 'mailto' | 'unconfigured';
 
+export interface FounderProfile {
+  name: string;
+  role: string;
+  bioPlaceholder: string;
+}
+
 export interface BrandConfig {
-  /** Primary brand / consultancy name shown across header, footer, SEO & legal pages */
+  /** Primary company name shown across header, footer, SEO & legal pages */
   brandName: string;
-  /** Compact uppercase brand lockup text */
+  /** Compact uppercase brand lockup wordmark */
   brandShortName: string;
-  /** Descriptor under the short brand lockup */
+  /** Secondary logo label under the primary wordmark */
   brandSubtitle: string;
-  /** Brand owner's name */
+  /** Business category descriptor */
+  businessCategory: string;
+  /** Primary founder name (and optional co-founders list) */
   ownerName: string;
-  /** Professional title / designation */
+  /** Founder designation */
   designation: string;
+  /** Structured founder list for About & Schema.org attribution */
+  founders: FounderProfile[];
   /** Introductory pill label in the Hero section */
   heroEyebrow: string;
-  /** Main brand tagline & hero headline */
+  /** Hero headline */
+  heroHeadline: string;
+  /** Primary company tagline */
   tagline: string;
-  /** Core value proposition */
+  /** Company supporting statement */
   supportingStatement: string;
-  /** Hero-specific supporting sentence */
+  /** Hero-specific supporting paragraph */
   heroSupportingCopy: string;
   /** Geographic base and service reach */
   location: string;
-  /** Business positioning */
+  /** Company positioning */
   businessModel: string;
-  /** Configured canonical origin (auto-falls back to current browser origin if empty) */
+  /** Canonical site origin */
   siteUrl: string;
-  /** Primary navigation CTA label */
+  /** Default homepage & primary navigation CTA label */
   primaryCtaLabel: string;
-  /** Contact channels — leave empty string "" until confirmed */
+  /** Secondary hero CTA label */
+  secondaryCtaLabel: string;
+  /** Contact channels — leave empty string "" until verified & active */
   contact: {
     email: string;
     emailPlaceholder: string;
@@ -63,7 +77,7 @@ export interface BrandConfig {
     emailjsTemplateId: string;
     emailjsPublicKey: string;
   };
-  /** Optional portrait image URL (leave empty to display the clean replaceable portrait frame) */
+  /** Optional founder portrait image URL (leave empty for clean replaceable frame) */
   portraitImageUrl: string;
   /** Copyright start year */
   copyrightStartYear: number;
@@ -91,31 +105,42 @@ function resolveFormProvider(): FormProvider {
 }
 
 export const brandConfig: BrandConfig = {
-  // ---- Editable Brand Identity ----
-  brandName: envOr('VITE_BRAND_NAME', 'Nivedhitha Digital Growth'),
-  brandShortName: envOr('VITE_BRAND_SHORT', 'NIVEDHITHA'),
-  brandSubtitle: envOr('VITE_BRAND_SUBTITLE', 'Digital Marketing & Growth Solutions'),
+  // ---- Editable Company Brand Identity ----
+  brandName: envOr('VITE_BRAND_NAME', 'Vectarise Analytics'),
+  brandShortName: envOr('VITE_BRAND_SHORT', 'VECTARISE'),
+  brandSubtitle: envOr('VITE_BRAND_SUBTITLE', 'ANALYTICS'),
+  businessCategory: 'Digital Technology, AI, Analytics and Business Growth Solutions',
   ownerName: envOr('VITE_BRAND_OWNER', 'Nivedhitha'),
-  designation: envOr('VITE_BRAND_DESIGNATION', 'Independent Digital Marketing Specialist'),
-  heroEyebrow: 'DIGITAL MARKETING & GROWTH SPECIALIST',
-  tagline: 'Building Your Digital Presence. Driving Your Business Growth.',
+  designation: envOr('VITE_BRAND_DESIGNATION', 'Founder | AI, Analytics & Digital Solutions'),
+  founders: [
+    {
+      name: envOr('VITE_BRAND_OWNER', 'Nivedhitha'),
+      role: 'Founder',
+      bioPlaceholder:
+        'Founder biography placeholder — add confirmed background, leadership focus and expertise directly in src/config/brand.ts.',
+    },
+  ],
+  heroEyebrow: 'AI • ANALYTICS • DIGITAL TECHNOLOGY',
+  heroHeadline: 'Smarter Technology. Intelligent Growth. Better Business.',
+  tagline: 'Turning Technology & Intelligence into Business Growth.',
   supportingStatement:
-    'Helping businesses build a stronger digital presence, attract the right audience and achieve sustainable growth through strategic digital marketing and modern website solutions.',
+    'We combine digital strategy, artificial intelligence, analytics and technology to help businesses grow smarter.',
   heroSupportingCopy:
-    'I help small businesses, local brands and e-commerce businesses grow online through strategic digital marketing, performance-driven advertising and modern website solutions.',
-  location: 'India – Serving clients worldwide.',
-  businessModel: 'Independent Digital Marketing Specialist',
-  siteUrl: envOr('VITE_SITE_URL', ''),
-  primaryCtaLabel: "Let's Discuss Your Project",
+    'We help businesses accelerate growth through AI-powered solutions, business analytics, digital marketing and modern software development.',
+  location: 'India – Serving clients in India and worldwide.',
+  businessModel: 'Digital Technology, AI, Analytics & Business Growth Solutions Company',
+  siteUrl: envOr('VITE_SITE_URL', 'https://vectariseanalytics.in'),
+  primaryCtaLabel: "Let's Build Something",
+  secondaryCtaLabel: 'Explore Our Solutions',
 
-  // ---- Editable Contact & Social Links ----
+  // ---- Editable Contact & Social Links (pending verification) ----
   contact: {
     email: envOr('VITE_CONTACT_EMAIL', ''),
-    emailPlaceholder: 'hello@yourdomain.com (to be configured)',
+    emailPlaceholder: 'hello@vectariseanalytics.in (pending configuration)',
     whatsappNumber: envOr('VITE_CONTACT_WHATSAPP', ''),
-    whatsappDisplayPlaceholder: '+91 XXXXX XXXXX (to be configured)',
+    whatsappDisplayPlaceholder: 'WhatsApp business number (pending configuration)',
     whatsappPrefillMessage:
-      'Hello Nivedhitha, I would like to discuss a digital marketing or website project.',
+      'Hello Vectarise Analytics, we would like to discuss a digital, AI or analytics project.',
     linkedinUrl: envOr('VITE_SOCIAL_LINKEDIN', ''),
     instagramUrl: envOr('VITE_SOCIAL_INSTAGRAM', ''),
   },
@@ -137,13 +162,12 @@ export const brandConfig: BrandConfig = {
   },
 
   // ---- Optional Portrait Photo ----
-  // Replace with an imported image or public path (e.g. `${import.meta.env.BASE_URL}images/nivedhitha.jpg`)
   portraitImageUrl: envOr('VITE_PORTRAIT_URL', ''),
 
   copyrightStartYear: 2026,
 };
 
-/** Helper to resolve canonical base URL cleanly in browser or static fallback */
+/** Helper to resolve canonical base URL cleanly */
 export function resolveSiteOrigin(): string {
   if (brandConfig.siteUrl) {
     return brandConfig.siteUrl.replace(/\/+$/, '');

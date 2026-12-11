@@ -10,8 +10,8 @@ interface CTASectionProps {
 }
 
 export function CTASection({
-  title = 'Ready to Strengthen Your Digital Presence?',
-  description = `Whether you need a high-clarity business website, structured SEO or targeted advertising campaigns, let's discuss practical next steps tailored to your business.`,
+  title = "Let's Build Smarter Digital & Technology Solutions Together",
+  description = `Whether your business needs AI workflow automation, analytics dashboards, digital marketing or custom software engineering, let's discuss practical next steps with ${brandConfig.brandName}.`,
   primaryLabel = brandConfig.primaryCtaLabel,
   primaryTo = '/contact',
 }: CTASectionProps) {
@@ -58,7 +58,7 @@ export function CTASection({
                   to="/services"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#54A5FF]/35 bg-[#071426] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-[#54A5FF]/70 hover:bg-[#102642] sm:w-auto"
                 >
-                  <span>Explore Services</span>
+                  <span>{brandConfig.secondaryCtaLabel}</span>
                 </Link>
               )}
             </div>

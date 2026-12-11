@@ -5,7 +5,7 @@ export type BlogCategory =
   | 'Social Media Marketing'
   | 'Website Development'
   | 'E-commerce Growth'
-  | 'Lead Generation';
+  | 'AI & Analytics';
 
 export const blogCategories: BlogCategory[] = [
   'SEO Tips',
@@ -14,7 +14,7 @@ export const blogCategories: BlogCategory[] = [
   'Social Media Marketing',
   'Website Development',
   'E-commerce Growth',
-  'Lead Generation',
+  'AI & Analytics',
 ];
 
 export interface BlogPost {
@@ -188,7 +188,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'connecting-lead-generation-forms-with-clean-analytics',
     title: 'Measuring Lead Generation Properly: Beyond Clicks and Impressions',
-    category: 'Lead Generation',
+    category: 'AI & Analytics',
     statusLabel: 'Sample Article',
     readTime: '4 min read',
     publishedDate: 'Sample Draft',

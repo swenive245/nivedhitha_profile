@@ -2,7 +2,9 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BarChart3,
+  Bot,
   CheckCircle2,
+  Code2,
   FileText,
   Globe,
   Megaphone,
@@ -13,12 +15,14 @@ import {
 import type { ServiceIconName, ServiceItem } from '../data/services';
 
 const iconMap: Record<ServiceIconName, typeof Search> = {
+  megaphone: Megaphone,
+  bot: Bot,
+  barChart3: BarChart3,
+  code2: Code2,
   search: Search,
   target: Target,
-  megaphone: Megaphone,
   fileText: FileText,
   globe: Globe,
-  barChart3: BarChart3,
   mic: Mic,
 };
 
@@ -29,7 +33,7 @@ interface ServiceCardProps {
 
 export function ServiceCard({ service, compact = false }: ServiceCardProps) {
   const Icon = iconMap[service.icon];
-  const visibleSubServices = compact ? service.subServices.slice(0, 4) : service.subServices;
+  const visibleSubServices = compact ? service.subServices.slice(0, 5) : service.subServices;
 
   return (
     <article
@@ -38,14 +42,19 @@ export function ServiceCard({ service, compact = false }: ServiceCardProps) {
     >
       <div>
         <div className="flex items-start justify-between gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#54A5FF]/30 bg-[#071426] text-[#54A5FF]">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#54A5FF]/30 bg-[#071426] text-[#22D3EE]">
             <Icon className="h-6 w-6" aria-hidden="true" />
           </div>
-          {service.badge && (
-            <span className="rounded-full border border-[#54A5FF]/35 bg-[#071426] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#54A5FF]">
-              {service.badge}
+          <div className="flex flex-wrap justify-end gap-1.5">
+            {service.badge && (
+              <span className="rounded-full border border-[#54A5FF]/35 bg-[#071426] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#54A5FF]">
+                {service.badge}
+              </span>
+            )}
+            <span className="rounded-full border border-white/15 bg-[#0B1D35] px-2.5 py-1 text-[10px] font-medium text-[#A9B8CC]">
+              {service.maturity}
             </span>
-          )}
+          </div>
         </div>
 
         <h3 className="mt-5 font-display text-xl font-bold text-white">{service.title}</h3>
@@ -63,9 +72,9 @@ export function ServiceCard({ service, compact = false }: ServiceCardProps) {
               <span>{item}</span>
             </li>
           ))}
-          {compact && service.subServices.length > 4 && (
+          {compact && service.subServices.length > 5 && (
             <li className="pt-1 text-xs font-medium text-[#54A5FF]">
-              +{service.subServices.length - 4} more deliverables
+              +{service.subServices.length - 5} more capabilities
             </li>
           )}
         </ul>
@@ -76,7 +85,7 @@ export function ServiceCard({ service, compact = false }: ServiceCardProps) {
           to={`/contact?service=${encodeURIComponent(service.title)}`}
           className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#54A5FF]/30 bg-[#071426] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#54A5FF]/70 hover:bg-[#17345A]"
         >
-          <span>Enquire About {service.shortTitle}</span>
+          <span>Discuss {service.shortTitle}</span>
           <ArrowRight className="h-4 w-4 text-[#54A5FF]" aria-hidden="true" />
         </Link>
       </div>

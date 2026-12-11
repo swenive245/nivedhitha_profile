@@ -5,38 +5,38 @@ export interface TrustPoint {
 
 export const whyChooseMePoints: TrustPoint[] = [
   {
-    title: 'Personalized Attention',
+    title: 'Integrated Technology & Marketing',
     description:
-      'You work directly with me from initial discovery to execution—not handed off across layers of account managers.',
+      'Rather than treating websites, paid campaigns, analytics and automation as separate silos, we design them as one connected growth system.',
+  },
+  {
+    title: 'Practical AI & Automation Adoption',
+    description:
+      'We focus on AI agents, workflow automation and data pipelines that solve real operational bottlenecks rather than surface-level hype.',
+  },
+  {
+    title: 'Decision-Ready Analytics',
+    description:
+      'Structured tracking, dashboards and reporting frameworks give your leadership team clear visibility into enquiries, conversion paths and performance.',
   },
   {
     title: 'Solutions Built Around Your Business',
     description:
-      'Every recommendation is shaped around your industry, audience, budget and current digital maturity.',
+      'Every engagement is tailored to your industry, operational maturity, team workflows and growth objectives.',
   },
   {
-    title: 'Transparent Communication',
+    title: 'Transparent Communication & Honesty',
     description:
-      'Plain-English explanations, realistic expectations and clear visibility into what is being built and measured.',
-  },
-  {
-    title: 'Practical Marketing Strategies',
-    description:
-      'Focused on foundational steps that attract qualified visitors and convert enquiries rather than chasing vanity metrics.',
-  },
-  {
-    title: 'Data-Informed Decision Making',
-    description:
-      'Structured tracking and analytics ensure campaigns and website updates are guided by real user behaviour.',
+      'Plain-language explanations, clear distinction between active services and custom concepts, and realistic expectations without inflated promises.',
   },
   {
     title: 'Flexible Engagement Models',
     description:
-      'Choose a focused one-time project—such as a website build or SEO audit—or an ongoing monthly retainer.',
+      'Work with us on focused one-time builds—such as a website, analytics dashboard or automation workflow—or ongoing monthly retainers.',
   },
   {
-    title: 'Focus on Long-Term Business Growth',
+    title: 'Long-Term Asset Ownership',
     description:
-      'Combining search visibility, paid reach and conversion-friendly websites to build a durable digital asset.',
+      'We build clean, maintainable web applications, dashboards and digital marketing foundations structured for sustainable growth.',
   },
 ];

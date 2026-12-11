@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { AlertCircle, CheckCircle2, Info, Mail, Send } from 'lucide-react';
 import { brandConfig, isFormProviderReady } from '../config/brand';
-import { coreServices, specializedAddOnServices } from '../data/services';
 
 interface ContactFormProps {
   initialService?: string;
@@ -23,28 +22,57 @@ type SubmitState =
   | { status: 'success'; message: string }
   | { status: 'error'; message: string };
 
-const serviceOptions = [
-  ...coreServices.map((s) => s.title),
-  ...specializedAddOnServices.map((s) => s.title),
-  'One-Time Project',
-  'Monthly Retainer',
-  'General Consultation',
+const enquiryCategories = [
+  'Digital Marketing',
+  'AI and Automation',
+  'Analytics and Business Intelligence',
+  'Website and Software Development',
+  'Business Consulting',
+  'Other',
 ];
+
+function normalizeInitialCategory(raw: string): string {
+  if (!raw) return enquiryCategories[0];
+  const lower = raw.toLowerCase();
+  if (lower.includes('ai') || lower.includes('automation') || lower.includes('agent')) {
+    return 'AI and Automation';
+  }
+  if (lower.includes('analytics') || lower.includes('intelligence') || lower.includes('data')) {
+    return 'Analytics and Business Intelligence';
+  }
+  if (
+    lower.includes('web') ||
+    lower.includes('software') ||
+    lower.includes('commerce') ||
+    lower.includes('application')
+  ) {
+    return 'Website and Software Development';
+  }
+  if (lower.includes('marketing') || lower.includes('seo') || lower.includes('ads')) {
+    return 'Digital Marketing';
+  }
+  if (lower.includes('consult') || lower.includes('retainer') || lower.includes('project')) {
+    return 'Business Consulting';
+  }
+  return enquiryCategories.includes(raw) ? raw : raw;
+}
 
 const budgetOptions = [
   'Prefer to discuss after scope review',
-  'Small starter / audit project',
-  'Website / E-Commerce build',
-  'Monthly marketing retainer',
+  'Small starter / audit engagement',
+  'Website / Web application / Automation build',
+  'Ongoing monthly retainer',
 ];
 
 export function ContactForm({ initialService = '' }: ContactFormProps) {
   const providerReady = isFormProviderReady();
+  const resolvedInitialService = normalizeInitialCategory(initialService);
+
   const [values, setValues] = useState<FormValues>({
     name: '',
     email: '',
     phone: '',
-    service: initialService || serviceOptions[0],
+    service: resolvedInitialService,
     website: '',
     budget: '',
     details: '',
@@ -62,10 +90,10 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
       nextErrors.email = 'Please enter a valid email address.';
     }
     if (!values.phone.trim() || values.phone.trim().length < 7) {
-      nextErrors.phone = 'Please enter a phone or WhatsApp number so I can reach you.';
+      nextErrors.phone = 'Please enter a phone or WhatsApp number so our team can reach you.';
     }
     if (!values.service.trim()) {
-      nextErrors.service = 'Please select a service.';
+      nextErrors.service = 'Please select an enquiry category.';
     }
     if (values.website.trim() && !/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/i.test(values.website.trim())) {
       nextErrors.website = 'Please enter a valid website URL (e.g. https://example.com).';
@@ -96,14 +124,14 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
 
     if (provider === 'mailto') {
       const subject = encodeURIComponent(
-        `Project Enquiry (${values.service}) — ${values.name.trim()}`
+        `Company Enquiry (${values.service}) — ${values.name.trim()}`
       );
       const body = encodeURIComponent(
         [
           `Name: ${values.name.trim()}`,
           `Email: ${values.email.trim()}`,
           `Phone / WhatsApp: ${values.phone.trim()}`,
-          `Service: ${values.service}`,
+          `Enquiry Category: ${values.service}`,
           values.website ? `Website: ${values.website.trim()}` : '',
           values.budget ? `Budget Note: ${values.budget}` : '',
           '',
@@ -149,13 +177,13 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
 
         setSubmitState({
           status: 'success',
-          message: 'Thank you. Your project enquiry has been received by the configured form service.',
+          message: `Thank you. Your enquiry has been received by ${brandConfig.brandName}'s configured form service.`,
         });
         setValues({
           name: '',
           email: '',
           phone: '',
-          service: serviceOptions[0],
+          service: enquiryCategories[0],
           website: '',
           budget: '',
           details: '',
@@ -195,7 +223,7 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
           name: '',
           email: '',
           phone: '',
-          service: serviceOptions[0],
+          service: enquiryCategories[0],
           website: '',
           budget: '',
           details: '',
@@ -205,7 +233,7 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
       setSubmitState({
         status: 'error',
         message:
-          'We could not deliver your enquiry right now. Please try again or reach out directly via email or WhatsApp.',
+          'We could not deliver your enquiry right now. Please try again once form integration is active.',
       });
     }
   }
@@ -221,13 +249,13 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
           <div>
             <p className="font-semibold text-white">Form Delivery Setup Pending</p>
             <p className="mt-1 text-amber-100/90">
-              Because this static site is hosted on GitHub Pages, configure Formspree
-              (<code className="text-white">VITE_FORMSPREE_ENDPOINT</code>), EmailJS, or a
-              configured <code className="text-white">VITE_CONTACT_EMAIL</code> with{' '}
+              Because this site runs as a static deployment on GitHub Pages, configure Formspree (
+              <code className="text-white">VITE_FORMSPREE_ENDPOINT</code>), EmailJS, or a verified{' '}
+              <code className="text-white">VITE_CONTACT_EMAIL</code> with{' '}
               <code className="text-white">VITE_FORM_PROVIDER=mailto</code> in{' '}
               <code className="text-white">src/config/brand.ts</code> or{' '}
-              <code className="text-white">.env</code> to enable live submissions. Validation still
-              works below.
+              <code className="text-white">.env</code> to enable live submissions. Client-side
+              validation works below.
             </p>
           </div>
         </div>
@@ -236,7 +264,10 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="contact-name" className="block text-xs font-semibold uppercase tracking-wider text-[#A9B8CC]">
+            <label
+              htmlFor="contact-name"
+              className="block text-xs font-semibold uppercase tracking-wider text-[#A9B8CC]"
+            >
               Your Name <span className="text-[#54A5FF]">*</span>
             </label>
             <input
@@ -253,8 +284,11 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
           </div>
 
           <div>
-            <label htmlFor="contact-email" className="block text-xs font-semibold uppercase tracking-wider text-[#A9B8CC]">
-              Email Address <span className="text-[#54A5FF]">*</span>
+            <label
+              htmlFor="contact-email"
+              className="block text-xs font-semibold uppercase tracking-wider text-[#A9B8CC]"
+            >
+              Business Email <span className="text-[#54A5FF]">*</span>
             </label>
             <input
               id="contact-email"
@@ -272,7 +306,10 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="contact-phone" className="block text-xs font-semibold uppercase tracking-wider text-[#A9B8CC]">
+            <label
+              htmlFor="contact-phone"
+              className="block text-xs font-semibold uppercase tracking-wider text-[#A9B8CC]"
+            >
               Phone / WhatsApp <span className="text-[#54A5FF]">*</span>
             </label>
             <input
@@ -289,8 +326,11 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
           </div>
 
           <div>
-            <label htmlFor="contact-service" className="block text-xs font-semibold uppercase tracking-wider text-[#A9B8CC]">
-              Service Interested In <span className="text-[#54A5FF]">*</span>
+            <label
+              htmlFor="contact-service"
+              className="block text-xs font-semibold uppercase tracking-wider text-[#A9B8CC]"
+            >
+              Enquiry Category <span className="text-[#54A5FF]">*</span>
             </label>
             <select
               id="contact-service"
@@ -300,12 +340,12 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
               onChange={(e) => setValues({ ...values, service: e.target.value })}
               className="mt-2 w-full rounded-xl border border-[#54A5FF]/25 bg-[#071426] px-4 py-3 text-sm text-white focus:border-[#54A5FF] focus:outline-none"
             >
-              {serviceOptions.map((option) => (
+              {enquiryCategories.map((option) => (
                 <option key={option} value={option}>
                   {option}
                 </option>
               ))}
-              {!serviceOptions.includes(values.service) && values.service && (
+              {!enquiryCategories.includes(values.service) && values.service && (
                 <option value={values.service}>{values.service}</option>
               )}
             </select>
@@ -315,8 +355,11 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="contact-website" className="block text-xs font-semibold uppercase tracking-wider text-[#A9B8CC]">
-              Business Website (Optional)
+            <label
+              htmlFor="contact-website"
+              className="block text-xs font-semibold uppercase tracking-wider text-[#A9B8CC]"
+            >
+              Company Website (Optional)
             </label>
             <input
               id="contact-website"
@@ -324,14 +367,17 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
               type="url"
               value={values.website}
               onChange={(e) => setValues({ ...values, website: e.target.value })}
-              placeholder="https://yourbusiness.com"
+              placeholder="https://yourcompany.com"
               className="mt-2 w-full rounded-xl border border-[#54A5FF]/25 bg-[#071426] px-4 py-3 text-sm text-white placeholder-[#A9B8CC]/50 focus:border-[#54A5FF] focus:outline-none"
             />
             {errors.website && <p className="mt-1.5 text-xs text-rose-400">{errors.website}</p>}
           </div>
 
           <div>
-            <label htmlFor="contact-budget" className="block text-xs font-semibold uppercase tracking-wider text-[#A9B8CC]">
+            <label
+              htmlFor="contact-budget"
+              className="block text-xs font-semibold uppercase tracking-wider text-[#A9B8CC]"
+            >
               Project Budget (Optional)
             </label>
             <select
@@ -352,7 +398,10 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
         </div>
 
         <div>
-          <label htmlFor="contact-details" className="block text-xs font-semibold uppercase tracking-wider text-[#A9B8CC]">
+          <label
+            htmlFor="contact-details"
+            className="block text-xs font-semibold uppercase tracking-wider text-[#A9B8CC]"
+          >
             Project Details <span className="text-[#54A5FF]">*</span>
           </label>
           <textarea
@@ -362,7 +411,7 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
             required
             value={values.details}
             onChange={(e) => setValues({ ...values, details: e.target.value })}
-            placeholder="Tell me about your business, your current goals, and what you would like help with."
+            placeholder="Tell us about your business challenge, growth opportunity or automation goal, and how Vectarise Analytics can help."
             className="mt-2 w-full rounded-xl border border-[#54A5FF]/25 bg-[#071426] px-4 py-3 text-sm text-white placeholder-[#A9B8CC]/50 focus:border-[#54A5FF] focus:outline-none"
           />
           {errors.details && <p className="mt-1.5 text-xs text-rose-400">{errors.details}</p>}
@@ -409,7 +458,7 @@ export function ContactForm({ initialService = '' }: ContactFormProps) {
                 : brandConfig.form.provider === 'mailto'
                   ? 'Open Pre-Filled Email Enquiry'
                   : providerReady
-                    ? 'Send Project Enquiry'
+                    ? 'Send Company Enquiry'
                     : 'Form Delivery Pending Configuration'}
             </span>
           </button>

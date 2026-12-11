@@ -7,62 +7,62 @@ export interface FAQItem {
 export const faqItems: FAQItem[] = [
   {
     id: 'services-offered',
-    question: 'What digital marketing services do you offer?',
+    question: 'What services does Vectarise Analytics offer?',
     answer:
-      'I provide Search Engine Optimization (SEO), Google Ads & Paid Advertising, Meta Ads (Facebook & Instagram), Content Marketing, Website Design & Development (including WordPress, Shopify and custom websites), and Lead Generation & Marketing Analytics—along with optional Tamil & English voice-over support for ad and brand videos.',
+      'Vectarise Analytics provides solutions across four core areas: Digital Marketing (SEO, Google Ads, Meta Ads, social media, content and lead generation), Artificial Intelligence & Automation (AI agents, workflow automation and custom AI consulting), Data & Analytics (business intelligence, dashboards and predictive/custom analytics), and Web & Software Development (business websites, e-commerce, custom web apps and internal tools).',
   },
   {
     id: 'small-businesses',
-    question: 'Do you work with small businesses?',
+    question: 'Do you work with small and growing businesses as well as established companies?',
     answer:
-      'Yes. Small, local, retail and service-based businesses are a core focus. Everything is explained in clear, practical business terms without overwhelming jargon or bloated agency retainers.',
+      'Yes. We work with small and medium businesses, retail and e-commerce brands, startups and growing service organisations—tailoring every solution to your budget, team capacity and business goals.',
   },
   {
     id: 'international-clients',
-    question: 'Do you work with international clients?',
+    question: 'Do you work with international clients outside India?',
     answer:
-      'Yes. While I am based in India, I collaborate with businesses worldwide using structured video calls, shared project documentation and time-zone friendly communication.',
+      'Yes. Based in India, Vectarise Analytics serves clients both in India and internationally using structured remote collaboration, clear documentation and time-zone friendly communication.',
+  },
+  {
+    id: 'ai-and-product-status',
+    question: 'Are your AI solutions like AgentSDR and OpenOutreach off-the-shelf SaaS products?',
+    answer:
+      'Currently, AgentSDR and OpenOutreach are solution concepts and custom automation architectures tailored to business workflows rather than public self-serve SaaS products. We clearly distinguish active consulting services, live client builds, personal software projects and solution concepts.',
   },
   {
     id: 'single-project',
-    question: 'Can I hire you for a single project?',
+    question: 'Can we engage Vectarise Analytics for a single scoped project?',
     answer:
-      'Yes. Through the One-Time Project model, you can engage me for a focused deliverable such as building a website, conducting an SEO audit, creating landing pages, setting up ad campaigns or configuring analytics.',
+      'Yes. Through our One-Time Project engagement model, you can partner with us for a specific website build, custom web application, analytics dashboard setup, SEO audit, campaign launch or automation workflow.',
   },
   {
     id: 'monthly-services',
-    question: 'Do you offer monthly marketing services?',
+    question: 'Do you offer ongoing monthly retainers?',
     answer:
-      'Yes. Monthly retainers cover ongoing SEO improvements, paid advertising management, content marketing, lead generation support, website maintenance and regular performance reporting.',
-  },
-  {
-    id: 'wordpress-shopify',
-    question: 'Do you develop WordPress and Shopify websites?',
-    answer:
-      'Yes. Depending on your goals, budget and how you plan to manage updates, I build WordPress websites, Shopify e-commerce stores and custom responsive websites with foundational technical SEO included.',
+      'Yes. Monthly retainers support continuous SEO, paid advertising management, marketing analytics reporting, website maintenance and iterative technology improvements.',
   },
   {
     id: 'getting-started',
-    question: 'How do we get started?',
+    question: 'How do we get started with a project?',
     answer:
-      'Send an enquiry through the Contact page or WhatsApp with a brief summary of your business and goals. We will schedule a short discovery conversation, align on priorities and share a tailored scope and quotation.',
+      'Submit an enquiry via our Contact page outlining your business objectives and the area you need help with. We will schedule a discovery discussion to understand your requirements and prepare a tailored scope and quotation.',
   },
   {
     id: 'pricing-determined',
     question: 'How is project pricing determined?',
     answer:
-      'Pricing depends on the scope, channels involved, website complexity and whether you need a one-time deliverable or ongoing monthly support. Contact me with your requirements for a customised quotation.',
+      'Pricing depends on project complexity, technical integrations, marketing channels involved and whether you prefer a one-time deliverable or ongoing monthly partnership. Reach out with your scope for a customised quotation.',
   },
   {
     id: 'seo-timeline',
     question: 'How long does SEO take to show results?',
     answer:
-      'SEO is a cumulative, long-term channel. While technical fixes and on-page improvements can be completed in weeks, meaningful organic search growth typically develops over several months depending on competition, website history and content consistency. No ethical specialist can guarantee specific rankings or timelines.',
+      'SEO is a cumulative, long-term channel. Technical fixes and on-page improvements can be implemented quickly, while meaningful organic search momentum typically builds over several months depending on competition and content consistency. No ethical provider can guarantee specific rankings or revenue.',
   },
   {
     id: 'performance-reports',
-    question: 'Do you provide marketing performance reports?',
+    question: 'Do you provide analytics and marketing performance reports?',
     answer:
-      'Yes. Ongoing campaigns and analytics engagements include structured reporting focused on meaningful indicators—such as traffic quality, campaign behaviour and enquiry conversions—paired with practical next-step recommendations.',
+      'Yes. Structured tracking and clear reporting are central to our approach, connecting website behaviour, lead conversions and campaign metrics in plain business terms.',
   },
 ];

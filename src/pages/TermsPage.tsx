@@ -1,12 +1,14 @@
-import { brandConfig } from '../config/brand';
+import { brandConfig, resolveSiteOrigin } from '../config/brand';
 import { PageMeta } from '../components/PageMeta';
 
 export function TermsPage() {
+  const siteOrigin = resolveSiteOrigin();
+
   return (
     <>
       <PageMeta
         title="Terms & Conditions (Draft)"
-        description={`Draft terms and conditions notice for ${brandConfig.brandName}.`}
+        description={`Draft terms and conditions notice for ${brandConfig.brandName} (${siteOrigin}).`}
         path="/terms"
       />
 
@@ -19,34 +21,37 @@ export function TermsPage() {
             Terms &amp; Conditions
           </h1>
           <p className="mt-3 text-sm text-[#A9B8CC]">
-            Applies to: <strong className="text-white">{brandConfig.brandName}</strong>
+            Applies to: <strong className="text-white">{brandConfig.brandName}</strong> (
+            {siteOrigin})
           </p>
 
           <div className="mt-8 space-y-6 text-sm leading-relaxed text-[#A9B8CC]">
             <p>
-              This page contains placeholder terms and conditions intended for initial site setup.
-              Final commercial engagements are governed by written project proposals, scopes of work
-              and service agreements confirmed directly with clients.
+              This page contains placeholder terms and conditions intended for initial website
+              setup. Commercial engagements with {brandConfig.brandName} are governed by written
+              project proposals, scopes of work and service agreements confirmed directly with
+              clients.
             </p>
 
             <div>
               <h2 className="font-display text-lg font-bold text-white">
-                1. Informational Content & Demonstrations
+                1. Informational Content, Concepts &amp; Demonstrations
               </h2>
               <p className="mt-2">
-                Any portfolio items labeled “Concept Project” or “Demonstration Project” and blog
-                posts labeled “Sample Article” or “Draft Insight” are illustrative examples of
-                capabilities rather than guarantees of future performance.
+                Portfolio items labeled “Concept Project” or “Demonstration Project”, AI solution
+                concepts (such as AgentSDR and OpenOutreach), and blog posts labeled “Sample
+                Article” or “Draft Insight” illustrate technical or strategic approaches rather than
+                guaranteed off-the-shelf outcomes.
               </p>
             </div>
 
             <div>
               <h2 className="font-display text-lg font-bold text-white">
-                2. Scope, Quotations & Deliverables
+                2. Scope, Quotations &amp; Deliverables
               </h2>
               <p className="mt-2">
-                Project timelines, deliverables, payment terms and responsibilities are agreed in
-                writing prior to commencing work on either One-Time Projects or Monthly Retainers.
+                Project timelines, deliverables, payment schedules and responsibilities are agreed
+                in writing prior to commencing work on One-Time Projects or Monthly Retainers.
               </p>
             </div>
 
@@ -55,9 +60,9 @@ export function TermsPage() {
                 3. No Performance Guarantees
               </h2>
               <p className="mt-2">
-                Digital marketing outcomes depend on market competition, offer quality, ad budgets
-                and platform algorithms. Specific search engine rankings, lead counts or revenue
-                outcomes cannot be guaranteed.
+                Digital marketing and business outcomes depend on market conditions, offer fit,
+                advertising budgets and platform dynamics. Specific search rankings, lead counts or
+                revenue outcomes cannot be guaranteed.
               </p>
             </div>
           </div>

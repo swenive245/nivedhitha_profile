@@ -9,7 +9,7 @@ export function FAQSection() {
         <SectionHeading
           eyebrow="Frequently Asked Questions"
           title="Clear Answers Before We Begin"
-          description="Honest, practical answers to common questions about services, timelines, pricing and collaboration."
+          description="Honest, practical answers regarding our capabilities, solution concepts, timelines and pricing."
         />
 
         <div className="mt-10">

@@ -15,9 +15,9 @@ export function ServiceShowcaseSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Service Execution Blueprint"
-          title="Inside the Campaigns & Experiences I Build"
-          description="Explore how Meta Ads placements, Google Ads structures, conversion-ready websites and bilingual Tamil & English voice production come together."
+          eyebrow="Capability Blueprints"
+          title="Inside the Systems & Campaigns We Architect"
+          description="Explore how Meta Ads placements, Google Ads structures, modern web/software platforms and creative studio capabilities work together."
         />
 
         <div

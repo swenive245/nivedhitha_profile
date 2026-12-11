@@ -1,4 +1,5 @@
 import { Quote } from 'lucide-react';
+import { brandConfig } from '../config/brand';
 import { testimonialsConfig } from '../data/testimonials';
 import { SectionHeading } from './SectionHeading';
 
@@ -18,7 +19,7 @@ export function TestimonialSection() {
         <SectionHeading
           eyebrow="Client Feedback"
           title="What Clients Say"
-          description="Verified feedback from businesses I have worked with."
+          description={`Verified feedback from businesses ${brandConfig.brandName} has worked with.`}
         />
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
