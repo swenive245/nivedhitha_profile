@@ -11,9 +11,23 @@ export function ServicesPage() {
   return (
     <>
       <PageMeta
-        title="Solutions & Services"
-        description={`Explore Digital Marketing, Artificial Intelligence & Automation, Data & Analytics, and Web & Software Development services by ${brandConfig.brandName}.`}
+        title="Services: Digital Marketing, AI Automation, Analytics & Web Development"
+        description={`Explore modular services from ${brandConfig.brandName}: SEO, Google Ads, Meta Ads, AI agent & workflow automation, business intelligence dashboards, and custom web & e-commerce software.`}
         path="/services"
+        keywords={[
+          'SEO services India',
+          'Google Ads agency',
+          'Meta Ads management',
+          'AI agent development',
+          'business process automation',
+          'business intelligence reporting',
+          'e-commerce website development',
+        ]}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+        ]}
+        includeFaqSchema
       />
 
       <section className="border-b border-[#54A5FF]/12 bg-[#071426] py-12 sm:py-16">

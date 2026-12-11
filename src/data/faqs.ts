@@ -25,9 +25,9 @@ export const faqItems: FAQItem[] = [
   },
   {
     id: 'ai-and-product-status',
-    question: 'Are your AI solutions like AgentSDR and OpenOutreach off-the-shelf SaaS products?',
+    question: 'Are your AI and automation offerings off-the-shelf SaaS products?',
     answer:
-      'Currently, AgentSDR and OpenOutreach are solution concepts and custom automation architectures tailored to business workflows rather than public self-serve SaaS products. We clearly distinguish active consulting services, live client builds, personal software projects and solution concepts.',
+      'No. Our AI and automation solutions are custom workflows and consulting engagements tailored to your business processes rather than public self-serve SaaS products. We clearly distinguish active consulting services, live client builds, personal software projects and demonstration concepts.',
   },
   {
     id: 'single-project',

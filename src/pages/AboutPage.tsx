@@ -34,9 +34,13 @@ export function AboutPage() {
   return (
     <>
       <PageMeta
-        title={`About ${brandConfig.brandName}`}
-        description={`${brandConfig.brandName} is a technology and digital solutions company helping businesses make smarter decisions, build stronger digital experiences and automate operations.`}
+        title={`About ${brandConfig.brandName} | Technology, AI & Digital Growth Company`}
+        description={`${brandConfig.brandName} is a technology and digital solutions company led by ${brandConfig.ownerName}, helping Indian and international businesses build stronger digital systems, analytics and automation.`}
         path="/about"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'About', path: '/about' },
+        ]}
       />
 
       <section className="border-b border-[#54A5FF]/12 bg-[#071426] py-12 sm:py-16">

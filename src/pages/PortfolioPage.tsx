@@ -34,9 +34,13 @@ export function PortfolioPage() {
   return (
     <>
       <PageMeta
-        title="Portfolio — Client Work, Personal Software & Blueprints"
-        description="Explore Vectarise Analytics projects spanning live client platforms, locally hosted personal software, demonstrations and concept architectures."
+        title="Portfolio: Live Client Work, Software & Blueprints"
+        description="View Vectarise Analytics projects including HoneyBee Learning (live e-commerce platform), BPS Expense Tracker, BPS Income, and digital marketing & analytics blueprints."
         path="/portfolio"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Portfolio', path: '/portfolio' },
+        ]}
       />
 
       <section className="border-b border-[#54A5FF]/12 bg-[#071426] py-12 sm:py-16">

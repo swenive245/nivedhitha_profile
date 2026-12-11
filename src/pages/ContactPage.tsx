@@ -17,9 +17,13 @@ export function ContactPage() {
   return (
     <>
       <PageMeta
-        title="Contact Us"
-        description={`Have a business challenge, digital growth opportunity or AI automation idea? Contact ${brandConfig.brandName}.`}
+        title="Contact Vectarise Analytics | Start a Digital, AI or Analytics Project"
+        description={`Contact ${brandConfig.brandName} (${brandConfig.contact.email}, ${brandConfig.contact.whatsappNumber}) to discuss Digital Marketing, AI & Automation, Data Analytics, or Web & Software Development.`}
         path="/contact"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Contact', path: '/contact' },
+        ]}
       />
 
       <section className="border-b border-[#54A5FF]/12 bg-[#071426] py-12 sm:py-16">

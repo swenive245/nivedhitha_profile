@@ -10,6 +10,7 @@ export function NotFoundPage() {
         description="The page you are looking for could not be found."
         path="/404"
         includeSchema={false}
+        noIndex
       />
 
       <section className="py-24">

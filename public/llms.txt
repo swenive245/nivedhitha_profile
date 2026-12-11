@@ -1,0 +1,57 @@
+# Vectarise Analytics
+
+> Vectarise Analytics is a Digital Technology, Artificial Intelligence, Analytics, and Business Growth Solutions company based in India, serving businesses in India and worldwide.
+
+- Official Website: https://vectariseanalytics.in
+- Founder: Nivedhitha
+- Email: vectariseanalytics@gmail.com
+- Phone / WhatsApp: +91 95971 77983
+- Location: India (Serving Indian and international clients)
+
+## Core Services
+
+### Digital Marketing
+URL: https://vectariseanalytics.in/services#digital-marketing
+- Search Engine Optimization (SEO) — technical SEO, on-page SEO, local SEO, keyword research, SEO audits
+- Google Ads — Search, Display, Shopping, Video, Performance Max, conversion tracking
+- Meta Ads — Facebook & Instagram campaigns, Advantage+ creative planning, lead generation, retargeting
+- Social Media Marketing & Content Marketing
+- Lead Generation, Marketing Analytics & Campaign Performance Optimization
+
+### Artificial Intelligence & Automation
+URL: https://vectariseanalytics.in/services#ai-automation
+- AI Agent Development & Agentic AI Solutions
+- AI Lead Generation and Sales Automation
+- Business Process Automation & Workflow Automation
+- Custom AI Assistants
+- AI Integration and Consulting
+
+### Data & Analytics
+URL: https://vectariseanalytics.in/services#data-analytics
+- Business Intelligence (BI)
+- Data Analytics & Marketing Analytics
+- Reporting and Dashboards
+- Data Visualization
+- Predictive Analytics & Custom Analytics Solutions
+
+### Web & Software Development
+URL: https://vectariseanalytics.in/services#web-software-development
+- Business Websites & E-commerce Websites
+- Custom Web Applications & Internal Business Tools
+- SaaS Product Development & Software Integration
+- Website Maintenance
+
+## Portfolio & Projects
+URL: https://vectariseanalytics.in/portfolio
+- HoneyBee Learning (Live Client Project): https://honeybeelearning.co.in/ — Personalised children's learning and e-commerce storefront with product discovery, category navigation, WhatsApp customer communication, and restricted-access admin management.
+- BPS Expense Tracker (Personal Project, locally hosted): Personal expense management platform with automated SMS ingestion, AI-assisted transaction extraction, SQLite storage, Google Sheets sync, Telegram notifications, and reporting.
+- BPS Income (Personal Project, locally hosted): Personal income management software built with Next.js, TypeScript, and SQLite.
+- Additional Demonstration & Concept Blueprints covering websites, e-commerce conversion UI, SEO audits, Google Ads, Meta Ads, and attribution analytics.
+
+## Key Pages
+- Home: https://vectariseanalytics.in/
+- About: https://vectariseanalytics.in/about
+- Services & Solutions: https://vectariseanalytics.in/services
+- Portfolio: https://vectariseanalytics.in/portfolio
+- Approach & Process: https://vectariseanalytics.in/process
+- Contact & Enquiry: https://vectariseanalytics.in/contact

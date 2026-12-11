@@ -67,8 +67,6 @@ export const coreServices: ServiceItem[] = [
       'AI Agent Development',
       'Agentic AI Solutions',
       'AI Lead Generation and Sales Automation',
-      'AgentSDR (Solution Concept)',
-      'OpenOutreach (Solution Concept)',
       'Business Process Automation',
       'Custom AI Assistants',
       'Workflow Automation',

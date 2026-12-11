@@ -9,7 +9,7 @@ export const primaryNavItems: NavItem[] = [
   { label: 'Services', to: '/services' },
   { label: 'Portfolio', to: '/portfolio' },
   { label: 'Process', to: '/process' },
-  { label: 'Blog', to: '/blog' },
+  // { label: 'Blog', to: '/blog' }, // Hidden until published articles are ready
   { label: 'Contact', to: '/contact' },
 ];
 

@@ -38,9 +38,8 @@ export function TermsPage() {
                 1. Informational Content, Concepts &amp; Demonstrations
               </h2>
               <p className="mt-2">
-                Portfolio items labeled “Concept Project” or “Demonstration Project”, AI solution
-                concepts (such as AgentSDR and OpenOutreach), and blog posts labeled “Sample
-                Article” or “Draft Insight” illustrate technical or strategic approaches rather than
+                Portfolio items labeled “Concept Project” or “Demonstration Project” and custom
+                solution concepts illustrate technical or strategic approaches rather than
                 guaranteed off-the-shelf outcomes.
               </p>
             </div>

@@ -1,12 +1,23 @@
 import { useEffect } from 'react';
 import { brandConfig, getTelHref, resolveSiteOrigin } from '../config/brand';
+import { faqItems } from '../data/faqs';
+import { coreServices } from '../data/services';
+
+interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
 
 interface PageMetaProps {
   title: string;
   description: string;
   path: string;
   type?: 'website' | 'article';
+  keywords?: string[];
+  breadcrumbs?: BreadcrumbItem[];
+  includeFaqSchema?: boolean;
   includeSchema?: boolean;
+  noIndex?: boolean;
 }
 
 function upsertMeta(selector: string, attrs: Record<string, string>, content: string) {
@@ -24,7 +35,11 @@ export function PageMeta({
   description,
   path,
   type = 'website',
+  keywords,
+  breadcrumbs,
+  includeFaqSchema = false,
   includeSchema = true,
+  noIndex = false,
 }: PageMetaProps) {
   useEffect(() => {
     const fullTitle = title.includes(brandConfig.brandName)
@@ -36,7 +51,18 @@ export function PageMeta({
     const cleanPath = path.startsWith('/') ? path : `/${path}`;
     const canonicalUrl = origin ? `${origin}${cleanPath === '/' ? '/' : cleanPath}` : '';
 
+    upsertMeta(
+      'meta[name="robots"]',
+      { name: 'robots' },
+      noIndex
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    );
     upsertMeta('meta[name="description"]', { name: 'description' }, description);
+    if (keywords && keywords.length > 0) {
+      upsertMeta('meta[name="keywords"]', { name: 'keywords' }, keywords.join(', '));
+    }
+
     upsertMeta('meta[property="og:title"]', { property: 'og:title' }, fullTitle);
     upsertMeta('meta[property="og:description"]', { property: 'og:description' }, description);
     upsertMeta('meta[property="og:type"]', { property: 'og:type' }, type);
@@ -70,6 +96,9 @@ export function PageMeta({
       );
     }
 
+    // Replace static baseline script cleanly once client-side route metadata mounts
+    document.getElementById('ld-json-static-base')?.remove();
+
     const scriptId = 'ld-json-structured-data';
     const existingScript = document.getElementById(scriptId);
     if (!includeSchema) {
@@ -83,54 +112,113 @@ export function PageMeta({
     const telHref = getTelHref();
     const telephone = telHref ? telHref.replace(/^tel:/, '') : undefined;
 
-    const schemaData = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'Organization',
-          name: brandConfig.brandName,
-          alternateName: brandConfig.brandShortName,
-          description: brandConfig.supportingStatement,
-          founder: brandConfig.founders.map((f) => ({
-            '@type': 'Person',
-            name: f.name,
-            jobTitle: f.role,
-          })),
-          address: {
-            '@type': 'PostalAddress',
-            addressCountry: 'IN',
+    const offerCatalog = {
+      '@type': 'OfferCatalog',
+      name: `${brandConfig.brandName} Services`,
+      itemListElement: coreServices.map((service) => ({
+        '@type': 'OfferCatalog',
+        name: service.title,
+        description: service.summary,
+        itemListElement: service.subServices.map((sub) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: sub,
+            provider: { '@id': `${origin}#organization` },
           },
-          ...(brandConfig.contact.email ? { email: brandConfig.contact.email } : {}),
-          ...(telephone ? { telephone } : {}),
-          ...(origin ? { url: origin } : {}),
-          ...(sameAs.length > 0 ? { sameAs } : {}),
-        },
-        {
-          '@type': 'ProfessionalService',
-          name: brandConfig.brandName,
-          description: brandConfig.supportingStatement,
-          areaServed: 'Worldwide',
-          serviceType: [
-            'Digital Marketing',
-            'Artificial Intelligence and Automation',
-            'Data and Analytics',
-            'Web and Software Development',
-          ],
-          ...(brandConfig.contact.email ? { email: brandConfig.contact.email } : {}),
-          ...(telephone ? { telephone } : {}),
-          ...(origin ? { url: origin } : {}),
-        },
-      ],
+        })),
+      })),
     };
+
+    const graph: Record<string, unknown>[] = [
+      {
+        '@type': 'Organization',
+        '@id': `${origin}#organization`,
+        name: brandConfig.brandName,
+        alternateName: brandConfig.brandShortName,
+        description: brandConfig.supportingStatement,
+        logo: origin ? `${origin}/favicon.svg` : undefined,
+        founder: brandConfig.founders.map((f) => ({
+          '@type': 'Person',
+          name: f.name,
+          jobTitle: f.role,
+        })),
+        address: {
+          '@type': 'PostalAddress',
+          addressCountry: 'IN',
+        },
+        ...(brandConfig.contact.email ? { email: brandConfig.contact.email } : {}),
+        ...(telephone ? { telephone } : {}),
+        ...(origin ? { url: origin } : {}),
+        ...(sameAs.length > 0 ? { sameAs } : {}),
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${origin}#website`,
+        name: brandConfig.brandName,
+        ...(origin ? { url: origin } : {}),
+        publisher: { '@id': `${origin}#organization` },
+      },
+      {
+        '@type': 'ProfessionalService',
+        '@id': `${origin}#service`,
+        name: brandConfig.brandName,
+        description: brandConfig.supportingStatement,
+        areaServed: ['IN', 'Worldwide'],
+        serviceType: coreServices.map((s) => s.title),
+        hasOfferCatalog: offerCatalog,
+        ...(brandConfig.contact.email ? { email: brandConfig.contact.email } : {}),
+        ...(telephone ? { telephone } : {}),
+        ...(origin ? { url: origin } : {}),
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: fullTitle,
+        description,
+        isPartOf: { '@id': `${origin}#website` },
+        about: { '@id': `${origin}#organization` },
+      },
+    ];
+
+    if (breadcrumbs && breadcrumbs.length > 0 && origin) {
+      graph.push({
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((crumb, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: crumb.name,
+          item: `${origin}${crumb.path === '/' ? '/' : crumb.path}`,
+        })),
+      });
+    }
+
+    if (includeFaqSchema) {
+      graph.push({
+        '@type': 'FAQPage',
+        mainEntity: faqItems.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      });
+    }
 
     const scriptEl = existingScript ?? document.createElement('script');
     scriptEl.id = scriptId;
     scriptEl.setAttribute('type', 'application/ld+json');
-    scriptEl.textContent = JSON.stringify(schemaData);
+    scriptEl.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': graph,
+    });
     if (!existingScript) {
       document.head.appendChild(scriptEl);
     }
-  }, [title, description, path, type, includeSchema]);
+  }, [title, description, path, type, keywords, breadcrumbs, includeFaqSchema, includeSchema, noIndex]);
 
   return null;
 }

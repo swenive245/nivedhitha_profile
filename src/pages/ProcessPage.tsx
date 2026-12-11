@@ -11,8 +11,13 @@ export function ProcessPage() {
     <>
       <PageMeta
         title="Our Approach & Engagement Models"
-        description="Discover how Vectarise Analytics moves projects from discovery and strategy through engineering, analytics and continuous optimisation."
+        description="Discover how Vectarise Analytics delivers digital marketing, AI automation, analytics and software projects—plus one-time project and monthly retainer options."
         path="/process"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Process', path: '/process' },
+        ]}
+        includeFaqSchema
       />
 
       <section className="border-b border-[#54A5FF]/12 bg-[#071426] py-12 sm:py-16">
